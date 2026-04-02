@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mazar e Qutbi Maintenance App – Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --white: #ffffff;
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface-2: #f0ede6;
+    --border: #e2ddd4;
+    --text: #1a1814;
+    --text-muted: #6b6459;
+    --accent: #2d5a3d;
+    --accent-light: #e8f0eb;
+    --accent-2: #c8973a;
+    --accent-2-light: #fdf3e3;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --blue: #2c5282;
+    --blue-light: #ebf0fb;
+    --purple: #5b3fa6;
+    --purple-light: #f0ebff;
+    --teal: #2a7a7a;
+    --teal-light: #e6f5f5;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.10);
+    --radius: 12px;
+    --radius-lg: 18px;
+    --radius-sm: 8px;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 270px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo h1 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--accent);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-logo span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 12px 20px 6px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.18s;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--accent);
+    background: var(--accent-light);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav-link .nav-icon { font-size: 15px; flex-shrink: 0; }
+
+  /* ── Main ── */
+  .main {
+    margin-left: 270px;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .hero {
+    background: linear-gradient(135deg, #1e3d2b 0%, #2d5a3d 50%, #3a7a52 100%);
+    color: white;
+    padding: 80px 60px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 46px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .hero h1 span { color: #a8d5b5; }
+
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.78);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .hero-meta-item strong { color: white; }
+
+  /* ── Content ── */
+  .content { padding: 60px; }
+
+  /* ── Section ── */
+  .doc-section { margin-bottom: 72px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .section-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  /* ── Role Badge ── */
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Feature List ── */
+  .feature-list { list-style: none; }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    font-size: 14px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .feature-list li:last-child { border-bottom: none; }
+
+  .feature-list li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* ── Workflow Steps ── */
+  .workflow { display: flex; flex-direction: column; gap: 0; }
+
+  .workflow-step {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+
+  .workflow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 18px; top: 40px;
+    width: 2px;
+    height: calc(100% - 8px);
+    background: var(--border);
+  }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-body { padding-bottom: 24px; }
+
+  .step-body h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-body p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── Mockup ── */
+  .mockup-wrapper {
+    margin: 28px 0;
+  }
+
+  .mockup-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .phone-frame {
+    width: 240px;
+    background: #1a1814;
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 0 0 1px rgba(255,255,255,0.08);
+    position: relative;
+  }
+
+  .phone-notch {
+    width: 80px; height: 22px;
+    background: #1a1814;
+    border-radius: 0 0 14px 14px;
+    margin: 0 auto 8px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .phone-screen {
+    background: var(--surface);
+    border-radius: 26px;
+    overflow: hidden;
+    min-height: 420px;
+  }
+
+  .phone-status-bar {
+    background: var(--accent);
+    color: white;
+    padding: 8px 16px 6px;
+    font-size: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mockup-header {
+    background: var(--accent);
+    color: white;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .mockup-body { padding: 12px; }
+
+  .mockup-card {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  .mockup-card h5 { font-size: 11px; font-weight: 600; margin-bottom: 3px; }
+  .mockup-card p { font-size: 10px; color: var(--text-muted); }
+
+  .mockup-stat {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .mockup-stat-box {
+    flex: 1;
+    background: var(--accent-light);
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .mockup-stat-box strong { font-size: 16px; font-weight: 700; color: var(--accent); display: block; }
+  .mockup-stat-box span { font-size: 9px; color: var(--text-muted); }
+
+  .mockup-btn {
+    background: var(--accent);
+    color: white;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .mockup-input {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .mockup-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .badge-green { background: var(--accent-light); color: var(--accent); }
+  .badge-yellow { background: var(--accent-2-light); color: var(--accent-2); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+
+  .mockup-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+    background: var(--surface-2);
+    border-left: 3px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 14px;
+  }
+
+  /* ── Desktop Mockup ── */
+  .desktop-frame {
+    background: #1a1814;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .desktop-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .desktop-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .desktop-screen {
+    background: var(--surface);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .desktop-topbar {
+    background: var(--accent);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .desktop-content { padding: 12px; }
+
+  .desktop-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .desktop-stat {
+    background: var(--surface-2);
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .desktop-stat strong { font-size: 18px; font-weight: 700; color: var(--accent); display: block; }
+  .desktop-stat span { font-size: 9px; color: var(--text-muted); }
+
+  .desktop-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+  }
+
+  .desktop-table { width: 100%; }
+  .desktop-table th {
+    text-align: left;
+    font-size: 9px;
+    color: var(--text-muted);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .desktop-table td {
+    font-size: 10px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Info Box ── */
+  .info-box {
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 20px 0;
+  }
+
+  .info-box.green { background: var(--accent-light); border: 1px solid #b8d9c1; color: #1e4a2d; }
+  .info-box.yellow { background: var(--accent-2-light); border: 1px solid #e8c87a; color: #7a5a1a; }
+  .info-box.blue { background: var(--blue-light); border: 1px solid #b0c8f0; color: #1a3a6a; }
+  .info-box.red { background: var(--red-light); border: 1px solid #f0b0a8; color: #7a1a1a; }
+
+  .info-box-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Table ── */
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .doc-table th {
+    background: var(--accent);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .doc-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  .doc-table th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+  .doc-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .doc-table tr:nth-child(even) td { background: var(--surface-2); }
+  .doc-table tr:hover td { background: var(--accent-light); }
+
+  /* ── Tag ── */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 500;
+    margin: 2px;
+  }
+
+  .tag-green { background: var(--accent-light); color: var(--accent); }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-amber { background: var(--accent-2-light); color: var(--accent-2); }
+  .tag-red { background: var(--red-light); color: var(--red); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+
+  /* ── QR Mockup ── */
+  .qr-box {
+    width: 80px; height: 80px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 8px;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  /* ── Tech Stack ── */
+  .tech-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    transition: box-shadow 0.2s;
+  }
+  .tech-card:hover { box-shadow: var(--shadow); }
+  .tech-icon { font-size: 32px; margin-bottom: 10px; }
+  .tech-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .tech-card p { font-size: 12px; color: var(--text-muted); }
+
+  /* ── Notification Flow ── */
+  .notif-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .notif-row:last-child { border-bottom: none; }
+  .notif-arrow { color: var(--accent); font-weight: 700; }
+
+  /* ── Urgency ── */
+  .urgency-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+
+  .urgency-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Collapse Toggle ── */
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+  }
+
+  summary {
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    color: var(--text);
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '＋'; margin-left: auto; color: var(--accent); font-size: 16px; }
+  details[open] summary::after { content: '－'; }
+
+  details > div { padding: 0 18px 18px; }
+
+  /* ── Footer ── */
+  .doc-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── Mobile Hamburger ── */
+  .mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .hero { padding: 80px 24px 48px; }
+    .hero h1 { font-size: 30px; }
+    .content { padding: 32px 24px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .mobile-menu-btn { display: block; }
+    .desktop-stats { grid-template-columns: 1fr 1fr; }
+    .desktop-row { grid-template-columns: 1fr; }
+  }
+
+  /* Scrollbar */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Print indicator strip */
+  .version-strip {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    font-size: 11px;
+    padding: 7px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Mockup Grid ── */
+  .mockup-grid {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .mockup-grid .phone-frame { flex-shrink: 0; }
+
+  /* ── Permission Row ── */
+  .perm-row {
+    display: grid;
+    grid-template-columns: 160px repeat(7, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .perm-row:first-child { background: var(--accent); color: white; font-weight: 600; }
+  .perm-row > div { padding: 10px 8px; border-right: 1px solid var(--border); }
+  .perm-row > div:last-child { border-right: none; }
+  .perm-check { color: var(--accent); font-size: 14px; font-weight: 700; text-align: center; }
+  .perm-cross { color: var(--red); font-size: 14px; text-align: center; }
+
+  @media (max-width: 900px) {
+    .perm-row { grid-template-columns: 120px repeat(7, 1fr); font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="mobile-menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>Mazar e Qutbi<br/>Maintenance App</h1>
+    <span>System Documentation v1.0</span>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <a href="#intro" class="nav-link"><span class="nav-icon">📘</span> Introduction</a>
+    <a href="#roles" class="nav-link"><span class="nav-icon">👥</span> User Roles</a>
+    <a href="#architecture" class="nav-link"><span class="nav-icon">🏗️</span> Architecture</a>
+    <a href="#tech" class="nav-link"><span class="nav-icon">⚙️</span> Tech Stack</a>
+
+    <div class="nav-section-label">Core Modules</div>
+    <a href="#qr" class="nav-link"><span class="nav-icon">📷</span> QR Code System</a>
+    <a href="#complaints" class="nav-link"><span class="nav-icon">📋</span> Complaint Workflow</a>
+    <a href="#otp" class="nav-link"><span class="nav-icon">🔐</span> OTP & Closure</a>
+    <a href="#notifications" class="nav-link"><span class="nav-icon">🔔</span> Notifications</a>
+    <a href="#materials" class="nav-link"><span class="nav-icon">📦</span> Material Requests</a>
+    <a href="#analytics" class="nav-link"><span class="nav-icon">📊</span> Analytics</a>
+    <a href="#feedback-qr" class="nav-link"><span class="nav-icon">💬</span> Feedback QR (Exit Gate)</a>
+    <a href="#ticket-trash" class="nav-link"><span class="nav-icon">🗑️</span> Ticket Cancellation & Trash</a>
+
+    <div class="nav-section-label">User Panels</div>
+    <a href="#admin" class="nav-link"><span class="nav-icon">🛡️</span> Admin Dashboard</a>
+    <a href="#room-landing" class="nav-link"><span class="nav-icon">🔀</span> Room QR Landing Screen</a>
+    <a href="#user-room" class="nav-link"><span class="nav-icon">🚪</span> Room User (QR)</a>
+    <a href="#user-area" class="nav-link"><span class="nav-icon">🗺️</span> Area User (QR)</a>
+    <a href="#khidmat" class="nav-link"><span class="nav-icon">⭐</span> Khidmat Guzaar</a>
+    <a href="#supervisor" class="nav-link"><span class="nav-icon">🔧</span> Supervisor</a>
+    <a href="#receptionist" class="nav-link"><span class="nav-icon">🖥️</span> Receptionist</a>
+    <a href="#staff" class="nav-link"><span class="nav-icon">👷</span> Staff</a>
+    <a href="#store" class="nav-link"><span class="nav-icon">🏪</span> Store Supervisor</a>
+
+    <div class="nav-section-label">Reference</div>
+    <a href="#permissions" class="nav-link"><span class="nav-icon">🔑</span> Permissions Matrix</a>
+    <a href="#schedules" class="nav-link"><span class="nav-icon">🗓️</span> Auto Scheduling</a>
+    <a href="#data" class="nav-link"><span class="nav-icon">🗄️</span> Data Fields</a>
+    <a href="#infra" class="nav-link"><span class="nav-icon">☁️</span> Infrastructure</a>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+
+  <div class="version-strip">MAZAR E QUTBI MAINTENANCE SYSTEM — DOCUMENTATION v1.0 — CONFIDENTIAL</div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">📄 Official Documentation</div>
+    <h1>Mazar e Qutbi<br/><span>Maintenance Web App</span></h1>
+    <p>A comprehensive, role-based facility maintenance management system — enabling seamless complaint registration, assignment, resolution, and reporting across all departments and user levels.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">🌐 <strong>Platform:</strong> Web, Android, iOS</div>
+      <div class="hero-meta-item">☁️ <strong>Server:</strong> AWS / Hostinger</div>
+      <div class="hero-meta-item">🔔 <strong>Notifications:</strong> WhatsApp API</div>
+      <div class="hero-meta-item">👥 <strong>Roles:</strong> 7 Distinct Panels</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════ INTRODUCTION ══════════ -->
+    <section class="doc-section" id="intro">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e8f0eb">📘</div>
+        <div>
+          <h2>Introduction</h2>
+          <p>What is the Mazar e Qutbi Maintenance App and why does it exist?</p>
+        </div>
+      </div>
+
+      <p style="font-size:15px;line-height:1.8;color:var(--text-muted);max-width:780px;margin-bottom:24px;">
+        The <strong style="color:var(--text)">Mazar e Qutbi Maintenance App</strong> is a full-featured facility and complaint management system designed for a religious/community complex. It allows guests, staff, supervisors, and administrators to raise, track, assign, and resolve maintenance issues — all in real time — across rooms and common areas through QR-code-based complaint registration.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size:28px;margin-bottom:10px;">🎯</div>
+          <h3>Problem It Solves</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;">Replaces manual, paper-based, or WhatsApp-group complaint handling with a structured, trackable, time-logged digital system.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:28px;margin-bottom:10px;">📱</div>
+          <h3>QR-Based Access</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;">Guests scan QR codes in their rooms or common areas to instantly register complaints — no app download required for guests.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:28px;margin-bottom:10px;">🔄</div>
+          <h3>End-to-End Tracking</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;">Every complaint is logged with timestamps from creation → assignment → resolution, with OTP-based verified closure and user ratings.</p>
+        </div>
+      </div>
+
+      <div class="info-box green" style="margin-top:20px;">
+        <div class="info-box-icon">✅</div>
+        <div>
+          <strong>Scope:</strong> This system covers room-wise complaints, area complaints, staff management, department administration, material/item requests, store management, analytics, duty scheduling, and WhatsApp notifications — all under a unified platform.
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ USER ROLES ══════════ -->
+    <section class="doc-section" id="roles">
+      <div class="section-header">
+        <div class="section-icon" style="background:#ebf0fb">👥</div>
+        <div>
+          <h2>User Roles & Access Levels</h2>
+          <p>Eight distinct roles, each with a tailored interface and specific permissions</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:24px;">🛡️</span>
+            <div>
+              <div class="role-badge" style="background:#e8f0eb;color:#2d5a3d;">Admin</div>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Highest access — full system control</p>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>Manage departments, staff, Khidmat Guzaar</li>
+            <li>Generate QR codes for all rooms & areas</li>
+            <li>View all complaints & assign manually</li>
+            <li>Configure scheduled/auto tickets</li>
+            <li>Access full analytics & reports</li>
+            <li>Control camera/gallery upload settings</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:24px;">⭐</span>
+            <div>
+              <div class="role-badge" style="background:#fdf3e3;color:#c8973a;">Khidmat Guzaar</div>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Department-level oversight manager</p>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>Manage supervisors & staff in their dept.</li>
+            <li>Register complaints themselves</li>
+            <li>Assign complaints with urgency levels</li>
+            <li>View all dept. complaints & analytics</li>
+            <li>Notify store dept. KG for material needs</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:24px;">🔧</span>
+            <div>
+              <div class="role-badge" style="background:#ebf0fb;color:#2c5282;">Supervisor</div>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Department floor-level manager</p>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>First to receive & verify complaints</li>
+            <li>Assign/transfer to dept. staff</li>
+            <li>Manage staff duty shifts (Day/Night)</li>
+            <li>Handle material request approvals</li>
+            <li>Complaint handover between supervisors</li>
+            <li>Assign Receptionist (Room Mgmt. only)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:24px;">🖥️</span>
+            <div>
+              <div class="role-badge" style="background:#f0ebff;color:#5b3fa6;">Receptionist</div>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Front desk complaint handler</p>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>Register complaints manually</li>
+            <li>Provide OTP to guests if needed</li>
+            <li>View & assign complaints</li>
+            <li>Assigned by Room Mgmt. Supervisor</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:24px;">👷</span>
+            <div>
+              <div class="role-badge" style="background:#e6f5f5;color:#2a7a7a;">Staff</div>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Ground-level maintenance worker</p>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>View assigned complaints with countdown</li>
+            <li>Mark work as complete + upload photo</li>
+            <li>Request materials from store</li>
+            <li>Enter OTP from guest to close ticket</li>
+            <li>Collect item with permission ID</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:24px;">🏪</span>
+            <div>
+              <div class="role-badge" style="background:#fdecea;color:#c0392b;">Store Supervisor</div>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Inventory & material gatekeeper</p>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>View material requests from all staff</li>
+            <li>Mark items as available or not</li>
+            <li>Verify staff with permission ID</li>
+            <li>Full item dispatch log & history</li>
+            <li>Escalate unavailable items to Dept. KG</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <span style="font-size:24px;">🚪</span>
+          <div>
+            <div class="role-badge" style="background:#f0ede6;color:#6b6459;">Guest / Room User</div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">No login required — accessed via QR code scan</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <p style="font-size:13.5px;margin-bottom:8px;font-weight:600;">Room QR User can:</p>
+            <ul class="feature-list">
+              <li>Auto-detect room via QR</li>
+              <li>Register room complaint with photo</li>
+              <li>Receive OTP for complaint closure</li>
+              <li>Reopen complaint within 24 hours</li>
+              <li>Rate the service after resolution</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-size:13.5px;margin-bottom:8px;font-weight:600;">Area QR User can:</p>
+            <ul class="feature-list">
+              <li>Auto-detect area via QR</li>
+              <li>Register area complaint (no OTP)</li>
+              <li>Upload optional photo</li>
+              <li>Complaint goes to Admin directly</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ ARCHITECTURE ══════════ -->
+    <section class="doc-section" id="architecture">
+      <div class="section-header">
+        <div class="section-icon" style="background:#f0ebff">🏗️</div>
+        <div>
+          <h2>System Architecture</h2>
+          <p>How all modules connect and communicate</p>
+        </div>
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <!-- SVG Flow Diagram -->
+        <svg viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:700px;font-family:'DM Sans',sans-serif;">
+          <!-- Background -->
+          <rect width="820" height="420" fill="#f5f4f0" rx="12"/>
+
+          <!-- Layers -->
+          <!-- Users Layer -->
+          <rect x="20" y="20" width="780" height="80" rx="10" fill="#e8f0eb" stroke="#b8d9c1"/>
+          <text x="30" y="38" font-size="10" font-weight="600" fill="#2d5a3d" letter-spacing="0.1em" text-transform="uppercase">USER LAYER</text>
+          <!-- User boxes -->
+          <rect x="40" y="45" width="80" height="40" rx="6" fill="#2d5a3d"/><text x="80" y="69" text-anchor="middle" font-size="10" fill="white" font-weight="600">Guest QR</text>
+          <rect x="135" y="45" width="80" height="40" rx="6" fill="#2d5a3d"/><text x="175" y="69" text-anchor="middle" font-size="10" fill="white" font-weight="600">Khidmat Gz.</text>
+          <rect x="230" y="45" width="80" height="40" rx="6" fill="#2d5a3d"/><text x="270" y="69" text-anchor="middle" font-size="10" fill="white" font-weight="600">Supervisor</text>
+          <rect x="325" y="45" width="80" height="40" rx="6" fill="#2d5a3d"/><text x="365" y="69" text-anchor="middle" font-size="10" fill="white" font-weight="600">Receptionist</text>
+          <rect x="420" y="45" width="80" height="40" rx="6" fill="#2d5a3d"/><text x="460" y="69" text-anchor="middle" font-size="10" fill="white" font-weight="600">Staff</text>
+          <rect x="515" y="45" width="90" height="40" rx="6" fill="#2d5a3d"/><text x="560" y="69" text-anchor="middle" font-size="10" fill="white" font-weight="600">Store Supvsr.</text>
+          <rect x="620" y="45" width="80" height="40" rx="6" fill="#c8973a"/><text x="660" y="69" text-anchor="middle" font-size="10" fill="white" font-weight="600">Admin</text>
+
+          <!-- API Gateway -->
+          <rect x="220" y="125" width="380" height="40" rx="8" fill="#2c5282" stroke="#1a3a6a"/>
+          <text x="410" y="149" text-anchor="middle" font-size="11" fill="white" font-weight="600">API Gateway / REST + WebSocket</text>
+          <!-- Connectors down from users to gateway -->
+          <line x1="410" y1="85" x2="410" y2="125" stroke="#2d5a3d" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Core Services -->
+          <rect x="20" y="185" width="780" height="80" rx="10" fill="#ebf0fb" stroke="#b0c8f0"/>
+          <text x="30" y="203" font-size="10" font-weight="600" fill="#2c5282" letter-spacing="0.1em">CORE SERVICES</text>
+          <rect x="40" y="210" width="100" height="40" rx="6" fill="#2c5282"/><text x="90" y="234" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">Complaint Mgmt.</text>
+          <rect x="155" y="210" width="100" height="40" rx="6" fill="#2c5282"/><text x="205" y="234" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">QR Generator</text>
+          <rect x="270" y="210" width="100" height="40" rx="6" fill="#2c5282"/><text x="320" y="234" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">OTP Service</text>
+          <rect x="385" y="210" width="100" height="40" rx="6" fill="#2c5282"/><text x="435" y="234" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">Notification</text>
+          <rect x="500" y="210" width="100" height="40" rx="6" fill="#2c5282"/><text x="550" y="234" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">Analytics</text>
+          <rect x="615" y="210" width="100" height="40" rx="6" fill="#2c5282"/><text x="665" y="234" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">Store Mgmt.</text>
+          <rect x="730" y="210" width="70" height="40" rx="6" fill="#2c5282"/><text x="765" y="234" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">Scheduler</text>
+
+          <!-- DB Layer -->
+          <rect x="20" y="290" width="780" height="60" rx="10" fill="#fdf3e3" stroke="#e8c87a"/>
+          <text x="30" y="308" font-size="10" font-weight="600" fill="#c8973a" letter-spacing="0.1em">DATA LAYER</text>
+          <rect x="40" y="315" width="120" height="28" rx="5" fill="#c8973a"/><text x="100" y="333" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">MySQL / PostgreSQL</text>
+          <rect x="175" y="315" width="100" height="28" rx="5" fill="#c8973a"/><text x="225" y="333" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">Redis (Cache)</text>
+          <rect x="290" y="315" width="120" height="28" rx="5" fill="#c8973a"/><text x="350" y="333" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">S3 (Images/Docs)</text>
+          <rect x="425" y="315" width="120" height="28" rx="5" fill="#c8973a"/><text x="485" y="333" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">WhatsApp API</text>
+          <rect x="560" y="315" width="120" height="28" rx="5" fill="#c8973a"/><text x="620" y="333" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">Firebase (Push)</text>
+          <rect x="695" y="315" width="105" height="28" rx="5" fill="#c8973a"/><text x="747" y="333" text-anchor="middle" font-size="9.5" fill="white" font-weight="600">AWS/Hostinger</text>
+
+          <!-- Connectors -->
+          <line x1="410" y1="165" x2="410" y2="185" stroke="#2c5282" stroke-width="1.5"/>
+          <line x1="410" y1="265" x2="410" y2="290" stroke="#c8973a" stroke-width="1.5"/>
+
+          <!-- Labels -->
+          <text x="410" y="415" text-anchor="middle" font-size="10" fill="#6b6459" font-style="italic">System Architecture Overview — Mazar e Qutbi Maintenance App</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ TECH STACK ══════════ -->
+    <section class="doc-section" id="tech">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdf3e3">⚙️</div>
+        <div>
+          <h2>Technology Stack</h2>
+          <p>Recommended tools, frameworks, and services</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="tech-card"><div class="tech-icon">🌐</div><h4>Frontend (Web)</h4><p>React.js / Next.js with Tailwind CSS for responsive admin panels</p></div>
+        <div class="tech-card"><div class="tech-icon">📱</div><h4>Mobile App</h4><p>React Native (cross-platform for Android & iOS)</p></div>
+        <div class="tech-card"><div class="tech-icon">🔧</div><h4>Backend</h4><p>Node.js + Express.js REST API with WebSocket support</p></div>
+        <div class="tech-card"><div class="tech-icon">🗄️</div><h4>Database</h4><p>PostgreSQL (primary) + Redis (caching & OTP TTL)</p></div>
+        <div class="tech-card"><div class="tech-icon">☁️</div><h4>Hosting</h4><p>AWS EC2 + S3 (media) / Hostinger as alternative</p></div>
+        <div class="tech-card"><div class="tech-icon">💬</div><h4>Notifications</h4><p>WhatsApp Business API (Meta) + Firebase FCM for push</p></div>
+        <div class="tech-card"><div class="tech-icon">📷</div><h4>QR Codes</h4><p>QR code generation library (server-side, unique per room)</p></div>
+        <div class="tech-card"><div class="tech-icon">📊</div><h4>Analytics</h4><p>Custom reporting engine + optional Chart.js / Recharts</p></div>
+        <div class="tech-card"><div class="tech-icon">🔐</div><h4>Auth</h4><p>JWT-based authentication with role-based access control (RBAC)</p></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ QR CODE SYSTEM ══════════ -->
+    <section class="doc-section" id="qr">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e8f0eb">📷</div>
+        <div>
+          <h2>QR Code System</h2>
+          <p>How unique QR codes are generated and how location is detected</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <p style="font-size:14px;line-height:1.8;color:var(--text-muted);margin-bottom:20px;">Each room and common area gets a unique, printed QR code. When a guest scans it, the system auto-detects the location (room number or area name) embedded in the QR's URL parameters, pre-filling the complaint form. No GPS required — the QR itself carries location metadata.</p>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3>🏠 Room QR Codes</h3>
+            <ul class="feature-list">
+              <li>One QR per room (e.g., Room 101, 102…)</li>
+              <li>Encodes room number in URL: <span style="font-family:var(--font-mono);font-size:12px;background:var(--surface-2);padding:2px 6px;border-radius:4px;">/complaint?room=101&type=room</span></li>
+              <li>Admin can regenerate/invalidate QR anytime</li>
+              <li>Print-ready PDF export per room or bulk export</li>
+              <li>QR includes Mazar branding + room number</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🗺️ Area QR Codes</h3>
+            <ul class="feature-list">
+              <li>One QR per area (e.g., Lobby, Wudu Area, Corridor A)</li>
+              <li>Encodes area name in URL: <span style="font-family:var(--font-mono);font-size:12px;background:var(--surface-2);padding:2px 6px;border-radius:4px;">/complaint?area=lobby&type=area</span></li>
+              <li>Generated area-wise from Admin panel</li>
+              <li>Complaint routes directly to Admin area section</li>
+            </ul>
+          </div>
+
+          <div class="info-box yellow" style="margin-top:16px;">
+            <div class="info-box-icon">⚙️</div>
+            <div><strong>Admin Setting:</strong> Admin can toggle whether users can upload photos from gallery or <em>camera only</em> — enforced system-wide via a global configuration flag.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Admin — Generate QR Codes</div>
+            <div class="desktop-frame">
+              <div class="desktop-bar">
+                <div class="desktop-dot" style="background:#ff5f56"></div>
+                <div class="desktop-dot" style="background:#febc2e"></div>
+                <div class="desktop-dot" style="background:#28c840"></div>
+                <div style="flex:1;background:#2d2d2d;border-radius:3px;height:14px;margin-left:8px;"></div>
+              </div>
+              <div class="desktop-screen">
+                <div class="desktop-topbar">
+                  <span>🛡️ Admin Panel — QR Code Generator</span>
+                  <span style="background:rgba(255,255,255,0.15);padding:3px 8px;border-radius:4px;font-size:10px;">+ Generate New QR</span>
+                </div>
+                <div class="desktop-content">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+                    <div style="background:var(--surface-2);border-radius:6px;padding:10px;">
+                      <p style="font-size:10px;font-weight:600;margin-bottom:8px;">📍 Generate by Area</p>
+                      <div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">Select Area Type:</div>
+                      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                        <span style="background:var(--accent);color:white;padding:3px 7px;border-radius:4px;font-size:9px;">Lobby</span>
+                        <span style="background:var(--accent-light);color:var(--accent);padding:3px 7px;border-radius:4px;font-size:9px;">Wudu Area</span>
+                        <span style="background:var(--accent-light);color:var(--accent);padding:3px 7px;border-radius:4px;font-size:9px;">Corridor</span>
+                      </div>
+                      <div style="background:var(--accent);color:white;text-align:center;border-radius:5px;padding:5px;font-size:9px;margin-top:8px;font-weight:600;">Generate QR</div>
+                    </div>
+                    <div style="background:var(--surface-2);border-radius:6px;padding:10px;">
+                      <p style="font-size:10px;font-weight:600;margin-bottom:8px;">🏠 Generate by Room</p>
+                      <div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">Room Range: 101 – 150</div>
+                      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                        <span style="background:var(--accent);color:white;padding:3px 7px;border-radius:4px;font-size:9px;">Bulk Export PDF</span>
+                        <span style="background:var(--accent-light);color:var(--accent);padding:3px 7px;border-radius:4px;font-size:9px;">Single Room</span>
+                      </div>
+                      <div style="background:var(--accent);color:white;text-align:center;border-radius:5px;padding:5px;font-size:9px;margin-top:8px;font-weight:600;">Download All</div>
+                    </div>
+                  </div>
+                  <div style="background:var(--surface-2);border-radius:6px;padding:10px;">
+                    <p style="font-size:10px;font-weight:600;margin-bottom:6px;">Recently Generated QR Codes</p>
+                    <table class="desktop-table">
+                      <tr><th>Location</th><th>Type</th><th>Generated</th><th>Status</th><th>Action</th></tr>
+                      <tr><td>Room 101</td><td>Room</td><td>Today 9:00 AM</td><td><span class="mockup-badge badge-green">Active</span></td><td style="color:var(--accent);font-size:9px;cursor:pointer;">Download</td></tr>
+                      <tr><td>Lobby</td><td>Area</td><td>Yesterday</td><td><span class="mockup-badge badge-green">Active</span></td><td style="color:var(--accent);font-size:9px;cursor:pointer;">Download</td></tr>
+                      <tr><td>Room 205</td><td>Room</td><td>3 days ago</td><td><span class="mockup-badge badge-yellow">Regenerated</span></td><td style="color:var(--accent);font-size:9px;cursor:pointer;">Download</td></tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ COMPLAINT WORKFLOW ══════════ -->
+    <section class="doc-section" id="complaints">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdecea">📋</div>
+        <div>
+          <h2>Complaint Workflow</h2>
+          <p>From registration to resolution — the complete lifecycle</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:16px;margin-bottom:16px;">🚪 Room Complaint Lifecycle</h3>
+          <div class="workflow">
+            <div class="workflow-step">
+              <div class="step-num">1</div>
+              <div class="step-body"><h4>Guest Scans Room QR</h4><p>Room number auto-detected. Guest enters ITS No., selects category, chooses available time, optionally uploads photo.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">2</div>
+              <div class="step-body"><h4>Complaint Submitted</h4><p>Timestamped ticket created. Guest sees acknowledgement + OTP. WhatsApp confirmation sent.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">3</div>
+              <div class="step-body"><h4>Notification Sent</h4><p>Admin, Dept. Khidmat Guzaar, and Dept. Supervisor are all notified instantly via in-app + WhatsApp.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">4</div>
+              <div class="step-body"><h4>Supervisor Verifies & Assigns</h4><p>Main supervisor reviews, verifies the issue, then assigns to the appropriate department staff with urgency level.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">5</div>
+              <div class="step-body"><h4>Staff Works on It</h4><p>Staff sees the complaint with countdown timer, works on it, and marks "Completed" with a work photo.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">6</div>
+              <div class="step-body"><h4>OTP Verification</h4><p>Staff enters OTP from guest (or receptionist/supervisor if guest unavailable) to officially close the ticket.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">7</div>
+              <div class="step-body"><h4>Guest Rates the Service</h4><p>After closure, guest receives a prompt to rate the service (star rating + optional comment).</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:16px;margin-bottom:16px;">🗺️ Area Complaint Lifecycle</h3>
+          <div class="workflow">
+            <div class="workflow-step">
+              <div class="step-num">1</div>
+              <div class="step-body"><h4>Guest Scans Area QR</h4><p>Area name auto-detected. Guest enters ITS No., describes issue (typed or from category dropdown), optional photo.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">2</div>
+              <div class="step-body"><h4>Complaint Submitted</h4><p>No OTP required for area complaints. Complaint is timestamped and goes directly to Admin.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">3</div>
+              <div class="step-body"><h4>Admin Reviews</h4><p>Area complaints land in the dedicated Admin "Area Complaint Section" — separate from room tickets.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num">4</div>
+              <div class="step-body"><h4>Admin Assigns</h4><p>Admin manually assigns to appropriate dept./staff with urgency category. Normal flow then continues.</p></div>
+            </div>
+          </div>
+
+          <div class="info-box blue" style="margin-top:16px;">
+            <div class="info-box-icon">💡</div>
+            <div>
+              <strong>Urgency Levels:</strong> Complaints are tagged with urgency when assigned. This affects priority in staff dashboards.
+              <div style="margin-top:10px;">
+                <div class="urgency-row" style="background:#fdecea;">
+                  <div class="urgency-dot" style="background:#c0392b;"></div>
+                  <strong style="font-size:13px;">Critical</strong> <span style="font-size:12px;color:var(--text-muted)">— Requires immediate attention (e.g., water leakage)</span>
+                </div>
+                <div class="urgency-row" style="background:#fdf3e3;">
+                  <div class="urgency-dot" style="background:#c8973a;"></div>
+                  <strong style="font-size:13px;">High</strong> <span style="font-size:12px;color:var(--text-muted)">— Within a few hours</span>
+                </div>
+                <div class="urgency-row" style="background:#ebf0fb;">
+                  <div class="urgency-dot" style="background:#2c5282;"></div>
+                  <strong style="font-size:13px;">Medium</strong> <span style="font-size:12px;color:var(--text-muted)">— Same day resolution</span>
+                </div>
+                <div class="urgency-row" style="background:#e8f0eb;">
+                  <div class="urgency-dot" style="background:#2d5a3d;"></div>
+                  <strong style="font-size:13px;">Low</strong> <span style="font-size:12px;color:var(--text-muted)">— Scheduled or next available</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px;">
+        <h3 style="margin-bottom:16px;">📂 Complaint Categories (Configurable via Admin)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="tag tag-green">🧹 House Keeping</span>
+          <span class="tag tag-blue">🔧 Plumbing</span>
+          <span class="tag tag-amber">⚡ Electrical</span>
+          <span class="tag tag-teal">🔨 Carpentry</span>
+          <span class="tag tag-purple">❄️ AC / HVAC</span>
+          <span class="tag tag-red">🌐 IT / Network</span>
+          <span class="tag tag-green">🏗️ Civil Work</span>
+          <span class="tag tag-amber">🪑 Furniture</span>
+          <span class="tag tag-blue">🧴 Sanitation</span>
+          <span class="tag" style="background:#f0ede6;color:#6b6459;">➕ Others (Custom)</span>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:12px;">Admin can add/remove categories via a dropdown manager in the Admin panel.</p>
+      </div>
+
+      <!-- Complaint Reopen -->
+      <div class="info-box yellow" style="margin-top:20px;">
+        <div class="info-box-icon">🔄</div>
+        <div>
+          <strong>Reopen Feature:</strong> After a ticket is closed, the guest can reopen the complaint <em>within 24 hours</em>. This option appears on the screen that follows ITS detail entry. After 24 hours, the reopen option disappears permanently.
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ OTP & CLOSURE ══════════ -->
+    <section class="doc-section" id="otp">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdf3e3">🔐</div>
+        <div>
+          <h2>OTP System & Ticket Closure</h2>
+          <p>Verified closure mechanism ensuring work is confirmed by the guest</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:20px;">When a room complaint is submitted, an OTP (One-Time Password) is generated and shown to the guest. The assigned staff member must collect this OTP from the guest upon completing the work to officially close the ticket — ensuring verified, tamper-proof closure.</p>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3>🔑 OTP Scenarios</h3>
+            <ul class="feature-list">
+              <li><strong>Guest gives OTP directly</strong> — Staff enters it in their "Complete" screen</li>
+              <li><strong>Guest leaves early / unavailable</strong> — Staff collects OTP from Receptionist or Supervisor</li>
+              <li><strong>Guest exits screen</strong> — OTP sent via WhatsApp to guest's number</li>
+              <li><strong>Khidmat Guzaar raises complaint</strong> — OTP shown in their panel until work done</li>
+              <li><strong>Supervisor raises complaint</strong> — Same OTP flow applies</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>📋 Time Logs Captured</h3>
+            <ul class="feature-list">
+              <li><strong>Complaint Time</strong> — When guest submits the form</li>
+              <li><strong>Assignment Time</strong> — When supervisor assigns to staff</li>
+              <li><strong>Work Start Time</strong> — When staff acknowledges the ticket</li>
+              <li><strong>Completion Time</strong> — When staff clicks "Completed"</li>
+              <li><strong>Closure Time</strong> — When OTP is verified & ticket closed</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Guest — OTP Screen (Room QR)</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+                <div class="mockup-header">🔐 Complaint Registered</div>
+                <div class="mockup-body">
+                  <div style="background:var(--accent-light);border-radius:8px;padding:12px;margin-bottom:10px;text-align:center;">
+                    <div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">Your OTP Code</div>
+                    <div style="font-size:28px;font-weight:700;color:var(--accent);font-family:var(--font-mono);letter-spacing:0.15em;">7 4 2 1</div>
+                    <div style="font-size:9px;color:var(--text-muted);margin-top:4px;">Share this with the assigned staff</div>
+                  </div>
+                  <div class="mockup-card">
+                    <h5>✅ Complaint Received</h5>
+                    <p>Thank you! We have received your complaint. We will look into the matter at the earliest.</p>
+                    <p style="margin-top:4px;">📞 Contact: <strong>+91 XXXXX XXXXX</strong></p>
+                  </div>
+                  <div class="mockup-card">
+                    <h5>📊 Ticket Status</h5>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:10px;">Status:</span>
+                      <span class="mockup-badge badge-yellow">In Progress</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+                      <span style="font-size:10px;">Room:</span>
+                      <span style="font-size:10px;font-weight:600;">Room 204</span>
+                    </div>
+                  </div>
+                  <div style="background:var(--accent-2-light);border-radius:6px;padding:8px;font-size:10px;color:#7a5a1a;">
+                    💡 OTP also sent to your WhatsApp if you exit this screen.
+                  </div>
+                  <div style="font-size:10px;color:var(--accent-2);font-weight:600;text-align:center;margin-top:8px;padding:6px;">
+                    🔄 Reopen complaint within 24 hrs
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ NOTIFICATIONS ══════════ -->
+    <section class="doc-section" id="notifications">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e6f5f5">🔔</div>
+        <div>
+          <h2>Notification System</h2>
+          <p>WhatsApp API-powered alerts at every key event</p>
+        </div>
+      </div>
+
+      <div class="info-box green">
+        <div class="info-box-icon">💬</div>
+        <div>All notifications are delivered via the <strong>WhatsApp Business API (Meta)</strong> in addition to in-app push notifications (Firebase FCM). WhatsApp ensures recipients receive alerts even when not actively using the app.</div>
+      </div>
+
+      <div class="card" style="margin-top:20px;overflow-x:auto;">
+        <h3 style="margin-bottom:16px;">Notification Trigger Matrix</h3>
+        <table class="doc-table">
+          <thead><tr><th>Event</th><th>Admin</th><th>Khidmat Gz.</th><th>Supervisor</th><th>Staff</th><th>Receptionist</th><th>Guest</th></tr></thead>
+          <tbody>
+            <tr><td>New Complaint Registered</td><td>✅</td><td>✅ (dept)</td><td>✅ (dept)</td><td>—</td><td>—</td><td>✅ (OTP + ack)</td></tr>
+            <tr><td>Complaint Assigned to Staff</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
+            <tr><td>Complaint Completed by Staff</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Ticket Closed (OTP Verified)</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅ (rating request)</td></tr>
+            <tr><td>Complaint Overdue</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅ (contact no.)</td></tr>
+            <tr><td>Complaint Reopened</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
+            <tr><td>Material Request Made</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Material Available in Store</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
+            <tr><td>Item Not Available (Escalated)</td><td>—</td><td>✅ (store)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Auto Scheduled Ticket Created</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ MATERIAL REQUESTS ══════════ -->
+    <section class="doc-section" id="materials">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdecea">📦</div>
+        <div>
+          <h2>Material & Item Request System</h2>
+          <p>From staff request to store pickup — tracked with permission IDs</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="workflow">
+            <div class="workflow-step">
+              <div class="step-num" style="background:#c0392b;">1</div>
+              <div class="step-body"><h4>Staff Requests Item</h4><p>Within any assigned complaint, staff taps "Request Material" and specifies the item needed (with details and room number auto-filled).</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num" style="background:#c0392b;">2</div>
+              <div class="step-body"><h4>Supervisor Notified</h4><p>Dept. supervisor receives notification with item details. Supervisor reviews and accepts the request from their dashboard.</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num" style="background:#c0392b;">3</div>
+              <div class="step-body"><h4>Store Supervisor Gets Request</h4><p>Upon supervisor acceptance, Store Department Supervisor receives the item requirement with full context (staff name, dept., room).</p></div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num" style="background:#c0392b;">4</div>
+              <div class="step-body">
+                <h4>Store Marks Availability</h4>
+                <p><strong>If available:</strong> Store marks as "Available" → Supervisor notified → Supervisor tells staff to collect → Staff goes with Permission ID.<br/><strong>If not available:</strong> Store escalates to Store Dept. Khidmat Guzaar with remark (buy it / no need etc.)</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <div class="step-num" style="background:#c0392b;">5</div>
+              <div class="step-body"><h4>Staff Collects with Permission ID</h4><p>Staff arrives at store, provides the system-generated Permission ID. Store verifies, logs collection with timestamp, and marks request complete.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Store Supervisor — Material Requests</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+                <div class="mockup-header">🏪 Material Requests</div>
+                <div class="mockup-body">
+                  <div class="mockup-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <h5>🔧 Copper Wire (5m)</h5>
+                      <span class="mockup-badge badge-red">Pending</span>
+                    </div>
+                    <p>Staff: Ahmed • Dept: Electrical</p>
+                    <p>Room: 204 • 10:30 AM Today</p>
+                    <div style="display:flex;gap:6px;margin-top:8px;">
+                      <div style="flex:1;background:var(--accent);color:white;border-radius:5px;padding:5px;text-align:center;font-size:9px;font-weight:600;">✅ Mark Available</div>
+                      <div style="flex:1;background:var(--red-light);color:var(--red);border:1px solid var(--red);border-radius:5px;padding:5px;text-align:center;font-size:9px;font-weight:600;">❌ Not Available</div>
+                    </div>
+                  </div>
+                  <div class="mockup-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <h5>🪑 Chair Bolt Set</h5>
+                      <span class="mockup-badge badge-green">Available</span>
+                    </div>
+                    <p>Staff: Raza • Dept: Carpentry</p>
+                    <p>Permission ID: <strong style="font-family:var(--font-mono);">PMX-4921</strong></p>
+                    <div style="background:var(--accent-light);border-radius:5px;padding:6px;margin-top:6px;font-size:9px;color:var(--accent);">
+                      Enter Permission ID to complete dispatch ↓
+                    </div>
+                    <div class="mockup-input" style="margin-top:4px;">Enter Permission ID...</div>
+                    <div class="mockup-btn" style="font-size:9px;padding:5px;">Confirm Dispatch</div>
+                  </div>
+                  <div style="font-size:10px;color:var(--text-muted);text-align:center;padding-top:6px;">📋 View Full Item History</div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ ANALYTICS ══════════ -->
+    <section class="doc-section" id="analytics">
+      <div class="section-header">
+        <div class="section-icon" style="background:#ebf0fb">📊</div>
+        <div>
+          <h2>Analytics & Reports</h2>
+          <p>Data-driven insights for performance monitoring and management</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3>📈 Complaint Analytics</h3>
+            <ul class="feature-list">
+              <li>Total complaints by date/week/month</li>
+              <li>Complaint trends (rising/falling categories)</li>
+              <li>Average resolution time per category</li>
+              <li>Room-wise complaint frequency heatmap</li>
+              <li>Rooms with most repeated complaints</li>
+              <li>Complaint history per room</li>
+              <li>Open vs. Closed vs. Overdue counts</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3>👷 Personnel Performance</h3>
+            <ul class="feature-list">
+              <li>Complaints assigned vs. resolved per staff</li>
+              <li>Average resolution time per staff member</li>
+              <li>Overdue complaint rate per person</li>
+              <li>Working hours and speed metrics</li>
+              <li>Rating/feedback scores per staff</li>
+              <li>Dept. performance comparison</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🏪 Store & Material Reports</h3>
+            <ul class="feature-list">
+              <li>Items issued by staff name, dept., date</li>
+              <li>Most requested items (frequency)</li>
+              <li>Items currently out of stock</li>
+              <li>Time log for each material dispatch</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">🖥️ Desktop — Analytics Dashboard</div>
+            <div class="desktop-frame">
+              <div class="desktop-bar">
+                <div class="desktop-dot" style="background:#ff5f56"></div>
+                <div class="desktop-dot" style="background:#febc2e"></div>
+                <div class="desktop-dot" style="background:#28c840"></div>
+              </div>
+              <div class="desktop-screen">
+                <div class="desktop-topbar">
+                  <span>📊 Analytics — April 2025</span>
+                  <span style="font-size:10px;opacity:0.7;">Filter: This Month ▾</span>
+                </div>
+                <div class="desktop-content">
+                  <div class="desktop-stats">
+                    <div class="desktop-stat"><strong style="color:var(--accent);">142</strong><span>Total Complaints</span></div>
+                    <div class="desktop-stat"><strong style="color:var(--blue);">118</strong><span>Resolved</span></div>
+                    <div class="desktop-stat"><strong style="color:var(--accent-2);">16</strong><span>In Progress</span></div>
+                    <div class="desktop-stat"><strong style="color:var(--red);">8</strong><span>Overdue</span></div>
+                  </div>
+                  <div class="desktop-row">
+                    <div style="background:var(--surface-2);border-radius:6px;padding:10px;">
+                      <p style="font-size:10px;font-weight:600;margin-bottom:8px;">📍 Top Rooms by Complaints</p>
+                      <div style="display:flex;flex-direction:column;gap:5px;">
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <span style="font-size:10px;width:55px;">Room 204</span>
+                          <div style="flex:1;background:var(--border);border-radius:3px;height:10px;">
+                            <div style="width:85%;background:var(--red);border-radius:3px;height:10px;"></div>
+                          </div>
+                          <span style="font-size:10px;color:var(--red);">17</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <span style="font-size:10px;width:55px;">Room 108</span>
+                          <div style="flex:1;background:var(--border);border-radius:3px;height:10px;">
+                            <div style="width:60%;background:var(--accent-2);border-radius:3px;height:10px;"></div>
+                          </div>
+                          <span style="font-size:10px;color:var(--accent-2);">12</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <span style="font-size:10px;width:55px;">Room 315</span>
+                          <div style="flex:1;background:var(--border);border-radius:3px;height:10px;">
+                            <div style="width:40%;background:var(--accent);border-radius:3px;height:10px;"></div>
+                          </div>
+                          <span style="font-size:10px;color:var(--accent);">9</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <span style="font-size:10px;width:55px;">Room 112</span>
+                          <div style="flex:1;background:var(--border);border-radius:3px;height:10px;">
+                            <div style="width:30%;background:var(--blue);border-radius:3px;height:10px;"></div>
+                          </div>
+                          <span style="font-size:10px;color:var(--blue);">7</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="background:var(--surface-2);border-radius:6px;padding:10px;">
+                      <p style="font-size:10px;font-weight:600;margin-bottom:8px;">🏆 Staff Performance</p>
+                      <table class="desktop-table">
+                        <tr><th>Staff</th><th>Done</th><th>Avg. Time</th></tr>
+                        <tr><td>Ahmed</td><td>32</td><td>1.2h</td></tr>
+                        <tr><td>Raza</td><td>28</td><td>1.8h</td></tr>
+                        <tr><td>Imran</td><td>24</td><td>2.1h</td></tr>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ ADMIN DASHBOARD ══════════ -->
+    <section class="doc-section" id="admin">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e8f0eb">🛡️</div>
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Full system control — departments, staff, QR, tickets, and analytics</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div>
+          <details open>
+            <summary>🏢 Department Management</summary>
+            <div>
+              <ul class="feature-list">
+                <li>Create departments: Electrical, Maintenance, IT, Receptionist, Carpentry, Plumbing, Store, etc.</li>
+                <li>Each department has its own staff pool and supervisor(s)</li>
+                <li>Multiple supervisors can be assigned per dept.</li>
+                <li>Staff can belong to multiple departments simultaneously</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>👤 Staff Management</summary>
+            <div>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px;">Admin can add staff with full profile:</p>
+              <div class="grid-2">
+                <div>
+                  <ul class="feature-list">
+                    <li>Full Name</li>
+                    <li>Employee / Staff ID</li>
+                    <li>Date of Joining</li>
+                    <li>Aadhaar Card Upload</li>
+                  </ul>
+                </div>
+                <div>
+                  <ul class="feature-list">
+                    <li>Profile Photo</li>
+                    <li>Contact Number</li>
+                    <li>Department(s) Assignment</li>
+                    <li>Role: Staff / Supervisor</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>📋 Ticket Management</summary>
+            <div>
+              <ul class="feature-list">
+                <li>View all daily tickets and their real-time status</li>
+                <li>Manually assign any complaint to specific staff</li>
+                <li>Dashboard shows workload per staff (count of assigned open tickets)</li>
+                <li>Set urgency when assigning</li>
+                <li>Create auto-scheduled/recurring tickets based on predefined schedules</li>
+                <li>Configure custom complaint category dropdowns</li>
+                <li><strong>Trash Section:</strong> View all supervisor-cancelled tickets with full original details (Ticket ID, room, ITS No., assigned staff, cancellation reason, supervisor name, timestamp)</li>
+                <li>Restore cancelled tickets from Trash back to active if cancelled in error</li>
+                <li>Permanently delete tickets from Trash (irreversible action)</li>
+                <li>Trash ticket count shown as a badge on Admin sidebar</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>💬 Feedback Management</summary>
+            <div>
+              <ul class="feature-list">
+                <li>Generate <strong>Exit Gate Feedback QR</strong> — separate from room and area QR codes</li>
+                <li>View all Exit Gate feedback in a dedicated <strong>Feedback Inbox</strong></li>
+                <li>View <strong>Room Feedback</strong> (submitted via room QR → Feedback option) in a separate tab</li>
+                <li>Filter by date, rating, Khidmat interest, or room number</li>
+                <li>Khidmat/Volunteer interest entries shown in a dedicated <strong>Volunteer Interest</strong> tab</li>
+                <li>Analytics: average rating over time, common improvement themes</li>
+                <li>Export feedback data to CSV/PDF</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>⚙️ System Configuration</summary>
+            <div>
+              <ul class="feature-list">
+                <li>Toggle: Camera-only vs. Gallery+Camera for photo uploads</li>
+                <li>Set overdue timeout period per category</li>
+                <li>Manage WhatsApp notification templates</li>
+                <li>Configure auto-scheduling frequency & dept. routing</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">🖥️ Admin — Main Dashboard</div>
+            <div class="desktop-frame">
+              <div class="desktop-bar">
+                <div class="desktop-dot" style="background:#ff5f56"></div>
+                <div class="desktop-dot" style="background:#febc2e"></div>
+                <div class="desktop-dot" style="background:#28c840"></div>
+              </div>
+              <div class="desktop-screen">
+                <div class="desktop-topbar">
+                  <span>🛡️ Admin — Mazar e Qutbi Maintenance</span>
+                  <span style="font-size:10px;opacity:0.7;">Wednesday, 14 Apr 2025</span>
+                </div>
+                <div class="desktop-content">
+                  <div class="desktop-stats">
+                    <div class="desktop-stat"><strong>56</strong><span>Today's Tickets</span></div>
+                    <div class="desktop-stat"><strong style="color:var(--blue);">38</strong><span>In Progress</span></div>
+                    <div class="desktop-stat"><strong style="color:var(--accent);">14</strong><span>Resolved</span></div>
+                    <div class="desktop-stat"><strong style="color:var(--red);">4</strong><span>Overdue</span></div>
+                  </div>
+                  <div class="desktop-row">
+                    <div style="background:var(--surface-2);border-radius:6px;padding:10px;">
+                      <p style="font-size:10px;font-weight:600;margin-bottom:6px;">📋 Recent Complaints</p>
+                      <table class="desktop-table">
+                        <tr><th>Room</th><th>Category</th><th>Assigned To</th><th>Urgency</th><th>Status</th></tr>
+                        <tr><td>204</td><td>Plumbing</td><td>Ahmed</td><td><span class="mockup-badge badge-red">Critical</span></td><td><span class="mockup-badge badge-yellow">Open</span></td></tr>
+                        <tr><td>108</td><td>Electrical</td><td>Raza</td><td><span class="mockup-badge badge-yellow">High</span></td><td><span class="mockup-badge badge-blue">Assigned</span></td></tr>
+                        <tr><td>315</td><td>HouseKeeping</td><td>—</td><td><span class="mockup-badge badge-blue">Medium</span></td><td><span class="mockup-badge badge-red">Unassigned</span></td></tr>
+                      </table>
+                    </div>
+                    <div>
+                      <div style="background:var(--surface-2);border-radius:6px;padding:10px;margin-bottom:8px;">
+                        <p style="font-size:10px;font-weight:600;margin-bottom:6px;">👷 Staff Workload</p>
+                        <div style="font-size:10px;display:flex;flex-direction:column;gap:4px;">
+                          <div style="display:flex;justify-content:space-between;"><span>Ahmed</span><span style="color:var(--red);font-weight:600;">8 open</span></div>
+                          <div style="display:flex;justify-content:space-between;"><span>Raza</span><span style="color:var(--accent-2);font-weight:600;">5 open</span></div>
+                          <div style="display:flex;justify-content:space-between;"><span>Imran</span><span style="color:var(--accent);font-weight:600;">3 open</span></div>
+                        </div>
+                      </div>
+                      <div style="background:var(--accent);color:white;border-radius:6px;padding:10px;font-size:10px;">
+                        <p style="font-weight:600;margin-bottom:4px;">⚡ Quick Actions</p>
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                          <div style="background:rgba(255,255,255,0.15);border-radius:4px;padding:4px 6px;">+ Add New Staff</div>
+                          <div style="background:rgba(255,255,255,0.15);border-radius:4px;padding:4px 6px;">📷 Generate QR Codes</div>
+                          <div style="background:rgba(255,255,255,0.15);border-radius:4px;padding:4px 6px;">💬 Generate Feedback QR</div>
+                          <div style="background:rgba(255,255,255,0.15);border-radius:4px;padding:4px 6px;">🗑️ Trash (7 items)</div>
+                          <div style="background:rgba(255,255,255,0.15);border-radius:4px;padding:4px 6px;">📊 View Reports</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ FEEDBACK QR — EXIT GATE ══════════ -->
+    <section class="doc-section" id="feedback-qr">
+      <div class="section-header">
+        <div class="section-icon" style="background:#f0ebff">💬</div>
+        <div>
+          <h2>Feedback QR Code — Exit Gate</h2>
+          <p>A dedicated QR placed at the exit of the Mazar for visitor feedback and volunteer interest</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:20px;">
+            Admin can generate a special <strong style="color:var(--text);">Exit Gate Feedback QR</strong> that is printed and displayed at the Mazar's exit. When a visitor scans it, they are taken to a simple, welcoming form to share their experience and optionally express interest in contributing or offering a service (Khidmat) to the Mazar.
+          </p>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3>📋 Feedback Form Fields</h3>
+            <ul class="feature-list">
+              <li><strong>Name</strong> — Visitor's name (optional)</li>
+              <li><strong>ITS Number</strong> — Optional identifier</li>
+              <li><strong>Overall Experience</strong> — 1–5 star rating (required)</li>
+              <li><strong>What did you appreciate?</strong> — Free text, optional</li>
+              <li><strong>What could be improved?</strong> — Free text, optional</li>
+              <li><strong>Would you like to offer Khidmat?</strong> — Yes / No toggle</li>
+              <li><strong>Nature of Khidmat / Service Offered</strong> — Appears only if "Yes" selected: e.g., Electrical work, Medical, Teaching, IT support, Cleaning, etc.</li>
+              <li><strong>Contact Number</strong> — Optional, for follow-up if they wish to contribute</li>
+              <li><strong>Any other message</strong> — Open text, optional</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🛡️ Admin — Feedback QR Management</h3>
+            <ul class="feature-list">
+              <li>Generate Exit Gate Feedback QR from Admin panel (separate from room/area QR)</li>
+              <li>Download print-ready QR with Mazar branding</li>
+              <li>All feedback entries appear in a dedicated <strong>Feedback Inbox</strong> in Admin dashboard</li>
+              <li>Khidmat offers appear in a separate <strong>Volunteer Interest</strong> tab for easy tracking</li>
+              <li>Admin can filter feedback by date range, star rating, or Khidmat interest</li>
+              <li>Export feedback data to CSV/PDF for reporting</li>
+              <li>Analytics: average rating over time, common improvement areas</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Visitor — Exit Gate Feedback Form</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+                <div style="background:linear-gradient(135deg,#2d5a3d,#3a7a52);color:white;padding:14px;text-align:center;">
+                  <div style="font-size:16px;margin-bottom:3px;">🕌</div>
+                  <div style="font-size:12px;font-weight:700;">Mazar e Qutbi</div>
+                  <div style="font-size:9px;opacity:0.8;margin-top:2px;">Share your experience with us</div>
+                </div>
+                <div class="mockup-body">
+                  <div class="mockup-input">Name (optional)…</div>
+                  <div class="mockup-input">ITS Number (optional)…</div>
+                  <div style="background:var(--surface-2);border-radius:6px;padding:10px;margin-bottom:6px;text-align:center;">
+                    <div style="font-size:10px;font-weight:600;margin-bottom:6px;">Overall Experience *</div>
+                    <div style="font-size:22px;letter-spacing:4px;">⭐⭐⭐⭐☆</div>
+                  </div>
+                  <div class="mockup-input" style="min-height:36px;">What did you appreciate?…</div>
+                  <div class="mockup-input" style="min-height:36px;">What could be improved?…</div>
+                  <div style="background:var(--purple-light);border-radius:6px;padding:10px;margin-bottom:6px;">
+                    <div style="font-size:10px;font-weight:600;color:var(--purple);margin-bottom:6px;">🤲 Would you like to offer Khidmat?</div>
+                    <div style="display:flex;gap:6px;">
+                      <div style="flex:1;background:var(--purple);color:white;border-radius:4px;padding:5px;text-align:center;font-size:9px;font-weight:600;">Yes</div>
+                      <div style="flex:1;background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border);border-radius:4px;padding:5px;text-align:center;font-size:9px;">No</div>
+                    </div>
+                    <div style="margin-top:6px;">
+                      <div class="mockup-input" style="background:white;">Nature of Khidmat ▾ (Electrical, Medical…)</div>
+                      <div class="mockup-input" style="background:white;">Contact Number (for follow-up)…</div>
+                    </div>
+                  </div>
+                  <div class="mockup-input">Any other message…</div>
+                  <div class="mockup-btn" style="background:var(--purple);">Submit Feedback 🙏</div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Feedback Inbox mockup -->
+      <div class="mockup-wrapper">
+        <div class="mockup-label">🖥️ Admin — Feedback Inbox & Volunteer Interest</div>
+        <div class="desktop-frame">
+          <div class="desktop-bar">
+            <div class="desktop-dot" style="background:#ff5f56"></div>
+            <div class="desktop-dot" style="background:#febc2e"></div>
+            <div class="desktop-dot" style="background:#28c840"></div>
+            <div style="flex:1;background:#2d2d2d;border-radius:3px;height:14px;margin-left:8px;"></div>
+          </div>
+          <div class="desktop-screen">
+            <div class="desktop-topbar">
+              <span>💬 Feedback Inbox — Exit Gate QR</span>
+              <span style="font-size:10px;opacity:0.7;">Total: 84 responses this month</span>
+            </div>
+            <div class="desktop-content">
+              <div style="display:flex;gap:6px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px;">
+                <div style="background:var(--accent);color:white;padding:5px 12px;border-radius:4px;font-size:10px;font-weight:600;">📋 All Feedback (84)</div>
+                <div style="background:var(--surface-2);padding:5px 12px;border-radius:4px;font-size:10px;color:var(--text-muted);">🤲 Khidmat Interest (12)</div>
+                <div style="background:var(--surface-2);padding:5px 12px;border-radius:4px;font-size:10px;color:var(--text-muted);">📊 Analytics</div>
+                <div style="margin-left:auto;background:var(--accent-2-light);color:var(--accent-2);padding:5px 10px;border-radius:4px;font-size:10px;font-weight:600;">⬇ Export CSV</div>
+              </div>
+              <div class="desktop-row">
+                <div>
+                  <table class="desktop-table">
+                    <tr><th>Date</th><th>Name</th><th>Rating</th><th>Khidmat?</th><th>Message Preview</th></tr>
+                    <tr><td>Today</td><td>Hussain Bhai</td><td>⭐⭐⭐⭐⭐</td><td><span class="mockup-badge badge-green">Yes — IT</span></td><td style="max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:9px;">Excellent experience, very peaceful…</td></tr>
+                    <tr><td>Today</td><td>Anonymous</td><td>⭐⭐⭐☆☆</td><td><span class="mockup-badge" style="background:var(--surface-2);color:var(--text-muted);">No</span></td><td style="max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:9px;">Restrooms could be cleaner…</td></tr>
+                    <tr><td>Yesterday</td><td>Faisal M.</td><td>⭐⭐⭐⭐☆</td><td><span class="mockup-badge badge-purple" style="background:var(--purple-light);color:var(--purple);">Yes — Medical</span></td><td style="max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:9px;">Would love to help with health camp…</td></tr>
+                  </table>
+                </div>
+                <div style="background:var(--surface-2);border-radius:6px;padding:10px;">
+                  <p style="font-size:10px;font-weight:600;margin-bottom:6px;">📊 Avg. Rating This Month</p>
+                  <div style="font-size:28px;font-weight:700;color:var(--accent-2);text-align:center;">4.3 ⭐</div>
+                  <div style="font-size:9px;color:var(--text-muted);text-align:center;margin-bottom:10px;">from 84 responses</div>
+                  <p style="font-size:10px;font-weight:600;margin-bottom:4px;">🤲 Khidmat Breakdown</p>
+                  <div style="font-size:9px;display:flex;flex-direction:column;gap:3px;">
+                    <div style="display:flex;justify-content:space-between;"><span>IT / Tech</span><span style="font-weight:600;color:var(--blue);">4</span></div>
+                    <div style="display:flex;justify-content:space-between;"><span>Medical</span><span style="font-weight:600;color:var(--accent);">3</span></div>
+                    <div style="display:flex;justify-content:space-between;"><span>Electrical</span><span style="font-weight:600;color:var(--accent-2);">3</span></div>
+                    <div style="display:flex;justify-content:space-between;"><span>Other</span><span style="font-weight:600;color:var(--text-muted);">2</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ TICKET CANCELLATION & TRASH ══════════ -->
+    <section class="doc-section" id="ticket-trash">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdecea">🗑️</div>
+        <div>
+          <h2>Ticket Cancellation & Trash</h2>
+          <p>Supervisors can cancel unwanted tickets — all deleted records preserved in Admin's Trash section</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:16px;border-left:4px solid var(--red);">
+            <h3>🔧 Supervisor — Cancel / Delete Ticket</h3>
+            <ul class="feature-list">
+              <li>Supervisor can mark any ticket as <strong>Cancelled</strong> before or after assignment</li>
+              <li>A mandatory <strong>Reason for Cancellation</strong> field must be filled before deletion (e.g., "Duplicate complaint", "Complaint raised in error", "Issue resolved informally")</li>
+              <li>Once cancelled, the ticket is removed from the active complaint board and staff dashboards</li>
+              <li>The cancelling supervisor's name, ID, and timestamp are logged automatically</li>
+              <li>Cancelled ticket is flagged and moved to Admin's Trash section — not permanently erased</li>
+              <li>Staff assigned to the cancelled ticket receive a notification that the complaint has been withdrawn</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--accent-2);">
+            <h3>🛡️ Admin — Trash Section</h3>
+            <ul class="feature-list">
+              <li>Dedicated <strong>Trash / Cancelled Tickets</strong> tab in Admin dashboard</li>
+              <li>All cancelled tickets retained with <em>full original details</em> intact</li>
+              <li>Shows: Ticket ID, Room/Area, Category, Original Registrant (ITS No.), Assigned Staff, Cancellation Reason, Cancelled By (Supervisor name + ID), and Cancellation Timestamp</li>
+              <li>Admin can <strong>Restore</strong> a cancelled ticket back to active if cancelled by mistake</li>
+              <li>Admin can <strong>Permanently Delete</strong> from trash (irreversible)</li>
+              <li>Trash is filterable by date range, department, and supervisor</li>
+              <li>Trash count shown as a badge on Admin dashboard sidebar</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Supervisor — Cancel Ticket Confirmation</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+                <div class="mockup-header" style="background:var(--red);">🗑️ Cancel Ticket #1042</div>
+                <div class="mockup-body">
+                  <div class="mockup-card" style="background:var(--red-light);border:1px solid #f0b0a8;">
+                    <h5 style="color:var(--red);">⚠ You are cancelling this ticket</h5>
+                    <p>Room 204 — Plumbing Issue</p>
+                    <p>Registered: 10:15 AM | Assigned: Ahmed</p>
+                  </div>
+                  <div style="font-size:10px;font-weight:600;margin:8px 0 4px;color:var(--red);">Reason for Cancellation *</div>
+                  <div style="background:var(--surface-2);border:1px solid var(--red);border-radius:6px;padding:8px;margin-bottom:6px;">
+                    <div style="display:flex;flex-direction:column;gap:4px;">
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;"><span>🔘</span> Duplicate complaint</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted);"><span>⚪</span> Raised in error</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted);"><span>⚪</span> Issue resolved informally</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text-muted);"><span>⚪</span> Other (specify below)</div>
+                    </div>
+                  </div>
+                  <div class="mockup-input">Additional notes… (optional)</div>
+                  <div style="background:var(--accent-2-light);border-radius:6px;padding:8px;margin-bottom:8px;font-size:9px;color:#7a5a1a;">
+                    ⚠ Staff member Ahmed will be notified. This ticket will appear in Admin's Trash section with all details preserved.
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <div style="flex:1;background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border);border-radius:5px;padding:8px;text-align:center;font-size:10px;font-weight:600;">Keep Ticket</div>
+                    <div style="flex:1;background:var(--red);color:white;border-radius:5px;padding:8px;text-align:center;font-size:10px;font-weight:600;">🗑️ Confirm Cancel</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Trash Desktop Mockup -->
+      <div class="mockup-wrapper" style="margin-top:24px;">
+        <div class="mockup-label">🖥️ Admin — Trash / Cancelled Tickets Section</div>
+        <div class="desktop-frame">
+          <div class="desktop-bar">
+            <div class="desktop-dot" style="background:#ff5f56"></div>
+            <div class="desktop-dot" style="background:#febc2e"></div>
+            <div class="desktop-dot" style="background:#28c840"></div>
+            <div style="flex:1;background:#2d2d2d;border-radius:3px;height:14px;margin-left:8px;"></div>
+          </div>
+          <div class="desktop-screen">
+            <div class="desktop-topbar" style="background:var(--red);">
+              <span>🗑️ Trash — Cancelled Tickets</span>
+              <span style="font-size:10px;opacity:0.8;">7 tickets in trash</span>
+            </div>
+            <div class="desktop-content">
+              <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;">
+                <div style="background:var(--surface-2);border-radius:4px;padding:5px 10px;font-size:10px;color:var(--text-muted);">Filter by Date ▾</div>
+                <div style="background:var(--surface-2);border-radius:4px;padding:5px 10px;font-size:10px;color:var(--text-muted);">Dept. ▾</div>
+                <div style="background:var(--surface-2);border-radius:4px;padding:5px 10px;font-size:10px;color:var(--text-muted);">Supervisor ▾</div>
+                <div style="margin-left:auto;background:var(--red-light);color:var(--red);border:1px solid #f0b0a8;padding:5px 10px;border-radius:4px;font-size:10px;font-weight:600;">⚠ Empty Trash</div>
+              </div>
+              <table class="desktop-table">
+                <tr>
+                  <th>Ticket ID</th><th>Room/Area</th><th>Category</th><th>ITS No.</th><th>Assigned To</th><th>Cancelled By</th><th>Reason</th><th>Cancelled At</th><th>Actions</th>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono);font-size:9px;">#1038</td>
+                  <td>Room 204</td>
+                  <td>Plumbing</td>
+                  <td>4821392</td>
+                  <td>Ahmed Raza</td>
+                  <td>Supvsr. Khalid</td>
+                  <td><span class="mockup-badge badge-yellow">Duplicate</span></td>
+                  <td style="font-size:9px;">Today 11:20 AM</td>
+                  <td style="display:flex;gap:4px;">
+                    <div style="background:var(--accent-light);color:var(--accent);border-radius:3px;padding:3px 6px;font-size:9px;cursor:pointer;">↩ Restore</div>
+                    <div style="background:var(--red-light);color:var(--red);border-radius:3px;padding:3px 6px;font-size:9px;cursor:pointer;">🗑 Delete</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono);font-size:9px;">#1021</td>
+                  <td>Lobby</td>
+                  <td>Housekeeping</td>
+                  <td>5019234</td>
+                  <td>—</td>
+                  <td>Supvsr. Tariq</td>
+                  <td><span class="mockup-badge badge-blue">Resolved informally</span></td>
+                  <td style="font-size:9px;">Yesterday 3:10 PM</td>
+                  <td style="display:flex;gap:4px;">
+                    <div style="background:var(--accent-light);color:var(--accent);border-radius:3px;padding:3px 6px;font-size:9px;cursor:pointer;">↩ Restore</div>
+                    <div style="background:var(--red-light);color:var(--red);border-radius:3px;padding:3px 6px;font-size:9px;cursor:pointer;">🗑 Delete</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+      </div>
+
+      <div class="info-box red" style="margin-top:20px;">
+        <div class="info-box-icon">⚠️</div>
+        <div>
+          <strong>Important:</strong> Cancelled tickets are <em>never silently erased</em>. They are always preserved in the Admin Trash with full details — ensuring a complete audit trail. Only Admin can permanently delete from trash, and this action is irreversible.
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ ROOM QR LANDING SCREEN ══════════ -->
+    <section class="doc-section" id="room-landing">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e8f0eb">🔀</div>
+        <div>
+          <h2>Room QR — Landing Screen (Choose Your Action)</h2>
+          <p>When a guest scans their room QR, they first see a choice screen: Feedback or Service Request</p>
+        </div>
+      </div>
+
+      <p style="font-size:14px;color:var(--text-muted);line-height:1.8;max-width:740px;margin-bottom:24px;">
+        Scanning a room QR no longer takes the guest directly into a complaint form. Instead, they first land on a <strong style="color:var(--text);">welcoming choice screen</strong> that presents two clear options. This keeps the experience intuitive and ensures guests can also leave general feedback without raising a formal complaint.
+      </p>
+
+      <div class="mockup-grid" style="align-items:flex-start;">
+        <!-- Landing Screen Phone -->
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+            <div style="background:linear-gradient(135deg,#2d5a3d,#3a7a52);color:white;padding:16px;text-align:center;">
+              <div style="font-size:18px;margin-bottom:4px;">🕌</div>
+              <div style="font-size:13px;font-weight:700;">Mazar e Qutbi</div>
+              <div style="font-size:10px;opacity:0.75;margin-top:2px;">Room 204 — How can we help?</div>
+            </div>
+            <div class="mockup-body" style="padding:16px;">
+              <p style="font-size:10px;color:var(--text-muted);text-align:center;margin-bottom:14px;">Please select an option to continue</p>
+              <!-- Option 1: Service Request -->
+              <div style="background:var(--accent);color:white;border-radius:10px;padding:16px;margin-bottom:12px;cursor:pointer;box-shadow:0 4px 12px rgba(45,90,61,0.25);">
+                <div style="font-size:22px;margin-bottom:6px;">🔧</div>
+                <div style="font-size:12px;font-weight:700;margin-bottom:3px;">Service Request</div>
+                <div style="font-size:9px;opacity:0.82;line-height:1.5;">Report a maintenance issue in your room (plumbing, electrical, housekeeping etc.). You will receive an OTP to confirm completion.</div>
+              </div>
+              <!-- Option 2: Feedback -->
+              <div style="background:var(--surface-2);border:2px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;">
+                <div style="font-size:22px;margin-bottom:6px;">💬</div>
+                <div style="font-size:12px;font-weight:700;margin-bottom:3px;color:var(--text);">Leave Feedback</div>
+                <div style="font-size:9px;color:var(--text-muted);line-height:1.5;">Share your experience or suggestions about your room, service, or stay. No OTP required.</div>
+              </div>
+              <div style="font-size:9px;color:var(--text-muted);text-align:center;margin-top:12px;">📍 Auto-detected: Room 204</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Request Phone -->
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+            <div class="mockup-header">🔧 Room 204 — Service Request</div>
+            <div class="mockup-body">
+              <div class="mockup-input">ITS Number *</div>
+              <div style="background:var(--accent-light);border-radius:6px;padding:7px 10px;margin-bottom:6px;font-size:10px;color:var(--accent);">📍 Auto-Detected: Room 204</div>
+              <div class="mockup-input">Category ▾ (Plumbing, Electrical…)</div>
+              <div class="mockup-input">Available Time in Room ▾</div>
+              <div class="mockup-input">Describe Issue (optional)…</div>
+              <div style="background:var(--surface-2);border-radius:6px;padding:8px;margin-bottom:6px;">
+                <div style="font-size:10px;font-weight:600;margin-bottom:4px;">📷 Upload Photo</div>
+                <div style="display:flex;gap:6px;">
+                  <div style="flex:1;background:var(--accent);color:white;border-radius:4px;padding:5px;text-align:center;font-size:9px;">📸 Camera</div>
+                  <div style="flex:1;background:var(--accent-light);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:5px;text-align:center;font-size:9px;">🖼️ Gallery</div>
+                </div>
+              </div>
+              <div class="mockup-btn">Submit & Get OTP</div>
+              <div style="font-size:9px;color:var(--text-muted);text-align:center;margin-top:6px;">← Back to main options</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Feedback Phone -->
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+            <div class="mockup-header" style="background:var(--purple);">💬 Room 204 — Feedback</div>
+            <div class="mockup-body">
+              <div class="mockup-input">ITS Number (optional)…</div>
+              <div style="background:var(--surface-2);border-radius:6px;padding:10px;margin-bottom:6px;text-align:center;">
+                <div style="font-size:10px;font-weight:600;margin-bottom:6px;">Rate your room experience *</div>
+                <div style="font-size:22px;letter-spacing:4px;">⭐⭐⭐⭐☆</div>
+              </div>
+              <div class="mockup-input" style="min-height:32px;">What did you like?…</div>
+              <div class="mockup-input" style="min-height:32px;">What could be better?…</div>
+              <div class="mockup-input">Any other comments…</div>
+              <div style="background:var(--accent-light);border-radius:6px;padding:8px;margin-bottom:8px;font-size:9px;color:var(--accent);">
+                ✅ No OTP needed. This is a direct feedback — not a complaint ticket.
+              </div>
+              <div class="mockup-btn" style="background:var(--purple);">Submit Feedback</div>
+              <div style="font-size:9px;color:var(--text-muted);text-align:center;margin-top:6px;">← Back to main options</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box green" style="margin-top:24px;">
+        <div class="info-box-icon">💡</div>
+        <div>
+          <strong>How it works:</strong> The Room QR URL carries the room number. When scanned, the landing page reads the room from the URL and shows both options pre-configured for that room. Choosing <em>Service Request</em> leads to the OTP-backed complaint flow. Choosing <em>Feedback</em> leads to a lightweight, no-OTP feedback form — responses appear in Admin's Room Feedback section, separate from complaints and separate from the Exit Gate feedback.
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-bottom:14px;">📊 Room Feedback in Admin Panel</h3>
+        <ul class="feature-list">
+          <li>Room feedback (via room QR) collected separately from Exit Gate feedback in Admin dashboard</li>
+          <li>Admin can view feedback per room — helpful for identifying rooms with consistent experience issues</li>
+          <li>Filters: by room number, date range, star rating</li>
+          <li>Room feedback feeds into the room-wise analytics alongside complaint data</li>
+          <li>No notification generated for room feedback — Admin reviews periodically from the inbox</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ USER ROOM ══════════ -->
+    <section class="doc-section" id="user-room">
+      <div class="section-header">
+        <div class="section-icon" style="background:#f0ede6">🚪</div>
+        <div>
+          <h2>Room User Interface — Service Request Flow</h2>
+          <p>After choosing "Service Request" on the landing screen — the full OTP-backed complaint flow</p>
+        </div>
+      </div>
+
+      <div class="mockup-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+            <div class="mockup-header">🚪 Room 204 — Register Complaint</div>
+            <div class="mockup-body">
+              <div class="mockup-input">ITS Number *</div>
+              <div style="background:var(--accent-light);border-radius:6px;padding:7px 10px;margin-bottom:6px;font-size:10px;color:var(--accent);">📍 Auto-Detected: Room 204</div>
+              <div class="mockup-input">Category ▾ (Plumbing, Electrical…)</div>
+              <div class="mockup-input">Available Time in Room ▾</div>
+              <div class="mockup-input">Describe Issue (optional)…</div>
+              <div style="background:var(--surface-2);border-radius:6px;padding:8px;margin-bottom:6px;">
+                <div style="font-size:10px;font-weight:600;margin-bottom:4px;">📷 Upload Photo</div>
+                <div style="display:flex;gap:6px;">
+                  <div style="flex:1;background:var(--accent);color:white;border-radius:4px;padding:5px;text-align:center;font-size:9px;">📸 Camera</div>
+                  <div style="flex:1;background:var(--accent-light);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:5px;text-align:center;font-size:9px;">🖼️ Gallery</div>
+                </div>
+              </div>
+              <div class="mockup-btn">Submit Complaint</div>
+              <div style="font-size:9px;color:var(--text-muted);text-align:center;margin-top:6px;">Existing complaint? Check status →</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:260px;">
+          <h3 style="font-size:16px;margin-bottom:14px;">Room User — Service Request Features</h3>
+          <ul class="feature-list" style="margin-bottom:20px;">
+            <li>Accessed from the Room QR landing screen → "Service Request" option</li>
+            <li>ITS Number entry to identify the guest</li>
+            <li>Room number auto-detected from QR — cannot be changed</li>
+            <li>Category dropdown: Housekeeping, Plumbing, Electrical, Carpentry, Others</li>
+            <li>Time selection — preferred time for staff visit</li>
+            <li>Photo upload (camera or gallery, per admin setting)</li>
+            <li>OTP generated upon successful submission</li>
+            <li>OTP delivered via WhatsApp if guest exits screen</li>
+            <li>Acknowledgement message with contact number shown</li>
+            <li>Complaint status page accessible anytime</li>
+            <li>Reopen option within 24 hours of closure</li>
+            <li>Star rating prompt after ticket closure</li>
+          </ul>
+
+          <div class="info-box yellow">
+            <div class="info-box-icon">📍</div>
+            <div><strong>Live Location Radius Check:</strong> The system optionally validates that the guest is physically within the premises radius before allowing complaint submission — verified via browser geolocation API.</div>
+          </div>
+
+          <div class="info-box blue" style="margin-top:12px;">
+            <div class="info-box-icon">🔄</div>
+            <div><strong>Reopen Flow:</strong> After entering ITS details on the next session, the guest sees existing complaints and a "Reopen" option — visible only within the 24-hour window post-closure.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ USER AREA ══════════ -->
+    <section class="doc-section" id="user-area">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e6f5f5">🗺️</div>
+        <div>
+          <h2>Area User Interface (via QR Scan)</h2>
+          <p>For complaints in common areas — simpler flow, no OTP</p>
+        </div>
+      </div>
+
+      <div class="mockup-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+            <div class="mockup-header">🗺️ Lobby — Register Complaint</div>
+            <div class="mockup-body">
+              <div class="mockup-input">ITS Number *</div>
+              <div style="background:var(--accent-light);border-radius:6px;padding:7px 10px;margin-bottom:6px;font-size:10px;color:var(--accent);">📍 Auto-Detected: Lobby / Ground Floor</div>
+              <div class="mockup-input">Category ▾ (Select from list)</div>
+              <div class="mockup-input">Describe the issue in detail…</div>
+              <div style="background:var(--surface-2);border-radius:6px;padding:8px;margin-bottom:6px;">
+                <div style="font-size:10px;font-weight:600;margin-bottom:4px;">📷 Upload Photo (Optional)</div>
+                <div style="background:var(--border);border-radius:4px;padding:10px;text-align:center;font-size:10px;color:var(--text-muted);">Tap to attach photo</div>
+              </div>
+              <div class="mockup-btn">Submit Area Complaint</div>
+              <div style="background:var(--accent-light);border-radius:6px;padding:8px;margin-top:8px;text-align:center;">
+                <div style="font-size:10px;color:var(--accent);font-weight:600;">No OTP required for area complaints.</div>
+                <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">Complaint goes directly to Admin.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:260px;">
+          <h3 style="font-size:16px;margin-bottom:14px;">Area User Features</h3>
+          <ul class="feature-list">
+            <li>ITS Number entry for identification</li>
+            <li>Area name auto-filled from QR data</li>
+            <li>Category selection from dropdown</li>
+            <li>Free-text description for details</li>
+            <li>Optional photo upload</li>
+            <li>No OTP generated — simpler flow</li>
+            <li>Complaint routed directly to Admin area section</li>
+            <li>Acknowledgement shown on submission</li>
+          </ul>
+
+          <div class="info-box green" style="margin-top:16px;">
+            <div class="info-box-icon">💡</div>
+            <div>Area complaints are kept separate from room complaints in the Admin dashboard — allowing focused review and routing to the relevant department.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ KHIDMAT GUZAAR ══════════ -->
+    <section class="doc-section" id="khidmat">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdf3e3">⭐</div>
+        <div>
+          <h2>Khidmat Guzaar Panel</h2>
+          <p>Departmental oversight — manages supervisors, staff, and escalations</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3>🔑 Login & Identity</h3>
+            <ul class="feature-list">
+              <li>Logs in with ID + password issued by Admin</li>
+              <li>Dashboard shows full personal details</li>
+              <li>Can serve multiple departments simultaneously</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3>👥 Staff & Supervisor Management</h3>
+            <ul class="feature-list">
+              <li>View and manage supervisors in their departments</li>
+              <li>View and manage staff within their department scope</li>
+              <li>Monitor workload distribution across the dept.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3>📋 Complaint Management</h3>
+            <ul class="feature-list">
+              <li>Receives all complaint notifications for their dept.</li>
+              <li>Can register complaints themselves (with OTP)</li>
+              <li>When registering: selects which dept. the complaint is forwarded to</li>
+              <li>Can assign directly to specific staff</li>
+              <li>Sets urgency level on assignment</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>📊 Analytics Access</h3>
+            <ul class="feature-list">
+              <li>Complaint trends for their departments</li>
+              <li>Resolution times and staff performance metrics</li>
+              <li>Department-level KPI dashboard</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Khidmat Guzaar — Main Panel</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+                <div class="mockup-header">⭐ Khidmat Guzaar Dashboard</div>
+                <div class="mockup-body">
+                  <div class="mockup-card" style="background:var(--accent-2-light);">
+                    <h5 style="color:var(--accent-2);">Hafiz Arshad Bhai</h5>
+                    <p>Depts: Electrical, Carpentry</p>
+                    <p>ID: KG-0042 • Joined: Jan 2023</p>
+                  </div>
+                  <div class="mockup-stat">
+                    <div class="mockup-stat-box"><strong>12</strong><span>Open</span></div>
+                    <div class="mockup-stat-box" style="background:var(--blue-light);"><strong style="color:var(--blue);">34</strong><span>This Week</span></div>
+                    <div class="mockup-stat-box" style="background:var(--accent-2-light);"><strong style="color:var(--accent-2);">4</strong><span>Overdue</span></div>
+                  </div>
+                  <div style="font-size:10px;font-weight:600;margin-bottom:6px;">📋 Dept. Complaints</div>
+                  <div class="mockup-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <h5>Room 108 — Wiring Issue</h5>
+                      <span class="mockup-badge badge-red">Critical</span>
+                    </div>
+                    <p>Unassigned • Electrical Dept.</p>
+                    <div style="display:flex;gap:4px;margin-top:6px;">
+                      <div style="flex:1;background:var(--accent);color:white;border-radius:4px;padding:4px;text-align:center;font-size:9px;font-weight:600;">Assign Staff</div>
+                      <div style="flex:1;background:var(--surface-2);color:var(--text);border-radius:4px;padding:4px;text-align:center;font-size:9px;">View Details</div>
+                    </div>
+                  </div>
+                  <div class="mockup-btn" style="background:var(--accent-2);">+ Register Complaint</div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SUPERVISOR ══════════ -->
+    <section class="doc-section" id="supervisor">
+      <div class="section-header">
+        <div class="section-icon" style="background:#ebf0fb">🔧</div>
+        <div>
+          <h2>Supervisor Panel</h2>
+          <p>First-line complaint verifier and department operations manager</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:14px;">
+            <h3>🔍 Complaint First Responder</h3>
+            <ul class="feature-list">
+              <li>Complaint first comes to main supervisor for verification</li>
+              <li>Supervisor verifies the issue genuineness</li>
+              <li>Then forwards/assigns to appropriate dept. head/staff</li>
+              <li>Can transfer ticket to another supervisor (Handover Feature)</li>
+              <li>Categorizes urgency level upon assignment</li>
+              <li><strong>Cancel / Delete unwanted or invalid tickets</strong> — must provide a reason; cancelled tickets move to Admin's Trash section with all details preserved</li>
+              <li>Assigned staff member notified automatically when their ticket is cancelled</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3>👷 Staff Operations</h3>
+            <ul class="feature-list">
+              <li>View all staff under their department</li>
+              <li>Assign Day Shift or Night Shift per staff</li>
+              <li>Track real-time workload per staff</li>
+              <li>Assign receptionist (Room Mgmt. supervisors only)</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📦 Material Requests Section</h3>
+            <ul class="feature-list">
+              <li>Requested Items list — staff name, room, details</li>
+              <li>Accept or reject requests</li>
+              <li>Once store confirms availability: notify staff to collect</li>
+              <li>Issue Permission ID to staff for store collection</li>
+              <li>Track pending, available, and collected requests</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>📊 Reports & Analytics</h3>
+            <ul class="feature-list">
+              <li>Staff working time reports</li>
+              <li>Speed of work per staff member</li>
+              <li>Complete dept. complaint analytics</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Supervisor — Complaint Assignment</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+                <div class="mockup-header">🔧 Supervisor — Assign Complaint</div>
+                <div class="mockup-body">
+                  <div class="mockup-card" style="background:var(--red-light);">
+                    <h5 style="color:var(--red);">⚡ Room 204 — No Power</h5>
+                    <p>Category: Electrical | ITS: 4821392</p>
+                    <p>Registered: 10:15 AM Today</p>
+                    <div style="display:flex;gap:4px;margin-top:4px;">
+                      <span class="mockup-badge badge-red">Critical</span>
+                      <span class="mockup-badge badge-yellow">Unassigned</span>
+                    </div>
+                  </div>
+                  <div style="font-size:10px;font-weight:600;margin:8px 0 6px;">👷 Select Staff to Assign:</div>
+                  <div class="mockup-card" style="cursor:pointer;border:1px solid var(--accent);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <div>
+                        <h5>Ahmed Raza</h5>
+                        <p>Electrical Dept. • 3 active tasks</p>
+                      </div>
+                      <div style="background:var(--accent);color:white;border-radius:4px;padding:4px 8px;font-size:9px;font-weight:600;">Assign</div>
+                    </div>
+                  </div>
+                  <div class="mockup-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <div>
+                        <h5>Imran Sheikh</h5>
+                        <p>Electrical Dept. • 1 active task</p>
+                      </div>
+                      <div style="background:var(--accent);color:white;border-radius:4px;padding:4px 8px;font-size:9px;font-weight:600;">Assign</div>
+                    </div>
+                  </div>
+                  <div style="background:var(--blue-light);border-radius:6px;padding:8px;font-size:10px;color:var(--blue);">
+                    🔄 Complaint Handover: Transfer to another supervisor
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ RECEPTIONIST ══════════ -->
+    <section class="doc-section" id="receptionist">
+      <div class="section-header">
+        <div class="section-icon" style="background:#f0ebff">🖥️</div>
+        <div>
+          <h2>Receptionist Panel</h2>
+          <p>Front desk — complaint handler and OTP backup provider</p>
+        </div>
+      </div>
+
+      <div class="mockup-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+            <div class="mockup-header">🖥️ Receptionist Panel</div>
+            <div class="mockup-body">
+              <div class="mockup-card" style="background:var(--purple-light);">
+                <h5 style="color:var(--purple);">Faizan Bhai — Receptionist</h5>
+                <p>Dept: Room Management | ID: RC-012</p>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-box" style="background:var(--purple-light);"><strong style="color:var(--purple);">8</strong><span>Today</span></div>
+                <div class="mockup-stat-box"><strong>5</strong><span>Open</span></div>
+                <div class="mockup-stat-box" style="background:var(--accent-light);"><strong>3</strong><span>Done</span></div>
+              </div>
+              <div class="mockup-card">
+                <h5>Room 112 — AC Not Working</h5>
+                <p>Assigned: Imran • Status: <span class="mockup-badge badge-blue">In Progress</span></p>
+                <div style="margin-top:6px;font-size:9px;background:var(--accent-2-light);border-radius:4px;padding:5px;color:var(--accent-2);">
+                  🔐 Guest OTP: <strong style="font-family:var(--font-mono);">5529</strong> (Provide if needed)
+                </div>
+              </div>
+              <div class="mockup-btn" style="background:var(--purple);">+ Register New Complaint</div>
+              <div style="font-size:9px;color:var(--text-muted);text-align:center;margin-top:6px;">View All Complaints →</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:260px;">
+          <h3 style="font-size:16px;margin-bottom:14px;">Receptionist Features</h3>
+          <ul class="feature-list">
+            <li>Login with ID + password</li>
+            <li>Full personal profile visible</li>
+            <li>Register complaints on behalf of guests</li>
+            <li>OTP shown in their panel for guests who need it</li>
+            <li>View and assign complaints with urgency levels</li>
+            <li>Assigned to dept. by Room Management Supervisor</li>
+          </ul>
+
+          <div class="info-box purple" style="background:var(--purple-light);border-color:#c4b0f0;color:#3d2a7a;margin-top:16px;">
+            <div class="info-box-icon">💡</div>
+            <div><strong>OTP Backup Role:</strong> If a guest has lost their OTP or exited the screen, they can visit the receptionist who can view the OTP from their panel and provide it to the guest. This also works for staff to collect OTP when guest is unavailable.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ STAFF ══════════ -->
+    <section class="doc-section" id="staff">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e6f5f5">👷</div>
+        <div>
+          <h2>Staff Panel</h2>
+          <p>Ground-level workers — assigned tasks, material requests, OTP-based closure</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📋 My Assigned Complaints</h3>
+            <ul class="feature-list">
+              <li>All assigned complaints with room no. and timestamp</li>
+              <li>Urgency badge (Critical/High/Medium/Low)</li>
+              <li>Countdown timer showing time left before overdue</li>
+              <li>Detailed view: room, issue category, guest time preference, photo</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3>✅ Completing a Complaint</h3>
+            <ul class="feature-list">
+              <li>Tap "Completed" button on the complaint</li>
+              <li>Upload photo of completed work (mandatory)</li>
+              <li>Enter OTP from guest (or get from receptionist/supervisor)</li>
+              <li>Ticket officially closed — timestamps logged</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h3>📦 Request Materials</h3>
+            <ul class="feature-list">
+              <li>Within any complaint, tap "Request Item"</li>
+              <li>Enter item name and quantity needed</li>
+              <li>Request goes to supervisor for approval</li>
+              <li>Once approved and available: collect from store with Permission ID</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>📝 Self-Register Complaint</h3>
+            <ul class="feature-list">
+              <li>Staff can register a complaint themselves</li>
+              <li>OTP for self-registered complaints collected from receptionist or supervisor</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="mockup-wrapper">
+            <div class="mockup-label">📱 Staff — Complaint Detail View</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+                <div class="mockup-header">👷 Complaint #1042 — Room 204</div>
+                <div class="mockup-body">
+                  <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center;">
+                    <span class="mockup-badge badge-red">⚠ Critical</span>
+                    <span class="mockup-badge badge-yellow">In Progress</span>
+                  </div>
+                  <div class="mockup-card">
+                    <h5>📍 Room 204 — Plumbing</h5>
+                    <p>ITS: 4821392 | Prefer: 2–4 PM</p>
+                    <p>Registered: 10:15 AM Today</p>
+                    <p>Assigned to you: 10:45 AM</p>
+                  </div>
+                  <div style="background:var(--red-light);border-radius:6px;padding:8px;margin-bottom:8px;">
+                    <div style="font-size:10px;font-weight:600;color:var(--red);">⏱ Time Remaining</div>
+                    <div style="font-size:22px;font-weight:700;color:var(--red);font-family:var(--font-mono);">01:45:00</div>
+                  </div>
+                  <div class="mockup-card">
+                    <h5>🔧 Issue Description</h5>
+                    <p>"Water pipe leaking below sink, continuous drip causing floor damage."</p>
+                  </div>
+                  <div style="display:flex;gap:6px;margin-bottom:6px;">
+                    <div style="flex:1;background:var(--accent-2-light);color:var(--accent-2);border-radius:5px;padding:6px;text-align:center;font-size:9px;font-weight:600;">📦 Request Item</div>
+                    <div style="flex:1;background:var(--accent);color:white;border-radius:5px;padding:6px;text-align:center;font-size:9px;font-weight:600;">✅ Mark Done</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">This is a demo mockup for explanation purposes only. The actual UI may vary during development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ STORE SUPERVISOR ══════════ -->
+    <section class="doc-section" id="store">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdecea">🏪</div>
+        <div>
+          <h2>Store Supervisor Panel</h2>
+          <p>Inventory management — material requests, permission IDs, and item dispatch logs</p>
+        </div>
+      </div>
+
+      <div class="mockup-grid">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status-bar"><span>9:41</span><span>📶 🔋</span></div>
+            <div class="mockup-header">🏪 Store Supervisor</div>
+            <div class="mockup-body">
+              <div class="mockup-stat">
+                <div class="mockup-stat-box" style="background:var(--red-light);"><strong style="color:var(--red);">7</strong><span>Pending</span></div>
+                <div class="mockup-stat-box" style="background:var(--accent-light);"><strong style="color:var(--accent);">3</strong><span>Available</span></div>
+                <div class="mockup-stat-box" style="background:var(--blue-light);"><strong style="color:var(--blue);">18</strong><span>Dispatched</span></div>
+              </div>
+              <div style="font-size:10px;font-weight:600;margin-bottom:6px;">📋 Material Requests</div>
+              <div class="mockup-card">
+                <div style="display:flex;justify-content:space-between;">
+                  <h5>PVC Pipe (2m)</h5>
+                  <span class="mockup-badge badge-red">Pending</span>
+                </div>
+                <p>Staff: Ahmed | Room 204 | Plumbing</p>
+                <div style="display:flex;gap:4px;margin-top:6px;">
+                  <div style="flex:1;background:var(--accent);color:white;border-radius:4px;padding:4px;text-align:center;font-size:9px;font-weight:600;">✅ Available</div>
+                  <div style="flex:1;background:var(--red-light);color:var(--red);border:1px solid var(--red);border-radius:4px;padding:4px;text-align:center;font-size:9px;font-weight:600;">❌ Not Avail.</div>
+                </div>
+              </div>
+              <div class="mockup-card" style="background:var(--accent-light);">
+                <div style="display:flex;justify-content:space-between;">
+                  <h5>Copper Wire (3m)</h5>
+                  <span class="mockup-badge badge-green">Ready</span>
+                </div>
+                <p>Perm. ID: <strong style="font-family:var(--font-mono);">PMX-4921</strong></p>
+                <div class="mockup-input" style="margin-top:6px;">Enter Permission ID…</div>
+                <div class="mockup-btn" style="font-size:9px;padding:5px;">Confirm & Close</div>
+              </div>
+              <div style="font-size:9px;color:var(--text-muted);text-align:center;margin-top:6px;">📋 Full Dispatch History →</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:260px;">
+          <h3 style="font-size:16px;margin-bottom:14px;">Store Supervisor Features</h3>
+          <ul class="feature-list" style="margin-bottom:20px;">
+            <li>Login with ID + password</li>
+            <li>View all material requests with room no., staff, and dept.</li>
+            <li>Mark items as "Available" → triggers supervisor notification</li>
+            <li>Mark items as "Not Available" → escalates to Store Dept. KG</li>
+            <li>Store KG responds with remarks (buy it / not needed)</li>
+            <li>Staff arrives with Permission ID → store verifies → item dispatched</li>
+            <li>Full time-logged item dispatch report</li>
+            <li>Filter reports by staff, dept., or item type</li>
+          </ul>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;">📋 Item Dispatch Log Columns</h3>
+            <table class="doc-table">
+              <thead><tr><th>Field</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td>Item Name</td><td>What was requested</td></tr>
+                <tr><td>Quantity</td><td>Amount taken</td></tr>
+                <tr><td>Staff Name</td><td>Who collected</td></tr>
+                <tr><td>Department</td><td>Staff's dept.</td></tr>
+                <tr><td>Room No.</td><td>Complaint linked to</td></tr>
+                <tr><td>Permission ID</td><td>Verification code used</td></tr>
+                <tr><td>Dispatch Time</td><td>Timestamp of collection</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ PERMISSIONS MATRIX ══════════ -->
+    <section class="doc-section" id="permissions">
+      <div class="section-header">
+        <div class="section-icon" style="background:#f0ede6">🔑</div>
+        <div>
+          <h2>Permissions Matrix</h2>
+          <p>Feature access by role — at a glance</p>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);">
+        <div class="perm-row">
+          <div>Feature</div>
+          <div>Admin</div>
+          <div>KG</div>
+          <div>Supvsr.</div>
+          <div>Recept.</div>
+          <div>Staff</div>
+          <div>Store Sv.</div>
+          <div>Guest</div>
+        </div>
+        <div class="perm-row"><div>Register Complaint</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-check">✓</div></div>
+        <div class="perm-row"><div>View All Complaints</div><div class="perm-check">✓</div><div>Dept.</div><div>Dept.</div><div>Assigned</div><div>Own</div><div class="perm-cross">—</div><div>Own</div></div>
+        <div class="perm-row"><div>Assign Complaint</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Set Urgency Level</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Generate QR Codes</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Manage Staff/Dept.</div><div class="perm-check">✓</div><div>Dept.</div><div>Shift only</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Request Materials</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Manage Material Req.</div><div class="perm-cross">—</div><div>Store KG</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-check">✓</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>View Analytics</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div>Items only</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Complaint Handover</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Rate Service</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-check">✓</div></div>
+        <div class="perm-row"><div>Reopen Complaint</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div>24h window</div></div>
+        <div class="perm-row"><div>Auto-Schedule Tickets</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Assign Duty Shift</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Provide OTP to Guest</div><div class="perm-cross">—</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Cancel / Delete Ticket</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>View Trash Section</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Restore from Trash</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Generate Feedback QR</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>View Feedback Inbox</div><div class="perm-check">✓</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div></div>
+        <div class="perm-row"><div>Submit Room Feedback</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-check">✓</div></div>
+        <div class="perm-row"><div>Submit Exit Gate Feedback</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-cross">—</div><div class="perm-check">✓ (visitor)</div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ AUTO SCHEDULING ══════════ -->
+    <section class="doc-section" id="schedules">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e8f0eb">🗓️</div>
+        <div>
+          <h2>Auto Scheduling (Planned Maintenance)</h2>
+          <p>Admin-configured recurring tickets for preventive maintenance</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:20px;">Beyond reactive complaint handling, the system supports <strong style="color:var(--text);">proactive, scheduled maintenance</strong>. Admin defines recurring tasks that the system automatically converts into tickets at set intervals.</p>
+
+          <div class="card">
+            <h3>Schedule Configuration Fields</h3>
+            <table class="doc-table" style="margin-top:12px;">
+              <thead><tr><th>Field</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><td>Task Name</td><td>Monthly Fire Extinguisher Check</td></tr>
+                <tr><td>Department</td><td>Maintenance</td></tr>
+                <tr><td>Frequency</td><td>Daily / Weekly / Monthly / Custom</td></tr>
+                <tr><td>Next Trigger Date</td><td>1st of every month</td></tr>
+                <tr><td>Location</td><td>All Floors / Specific Room</td></tr>
+                <tr><td>Default Assignee</td><td>Auto-assign to dept. or specific staff</td></tr>
+                <tr><td>Priority</td><td>High (predefined)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="info-box green">
+            <div class="info-box-icon">🔔</div>
+            <div>When an auto-scheduled ticket is created, <strong>Admin, Khidmat Guzaar, and the relevant Supervisor</strong> all receive notifications, just like a regular complaint.</div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <h3>Example Scheduled Tasks</h3>
+            <ul class="feature-list">
+              <li>🔥 Weekly fire safety equipment inspection</li>
+              <li>💡 Bi-weekly common area lighting check</li>
+              <li>🚰 Monthly water pump maintenance</li>
+              <li>🧹 Daily lobby deep cleaning (morning shift)</li>
+              <li>❄️ Quarterly AC filter cleaning</li>
+              <li>🔒 Weekly door lock & security check</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ DATA FIELDS ══════════ -->
+    <section class="doc-section" id="data">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fdf3e3">🗄️</div>
+        <div>
+          <h2>Key Data Fields Reference</h2>
+          <p>What information is stored for each entity</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">🎫 Complaint / Ticket Record</h3>
+          <table class="doc-table">
+            <thead><tr><th>Field</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>Ticket ID</td><td>Auto-generated unique</td></tr>
+              <tr><td>ITS Number</td><td>Guest identifier</td></tr>
+              <tr><td>Room / Area</td><td>Auto from QR</td></tr>
+              <tr><td>Category</td><td>Dropdown selection</td></tr>
+              <tr><td>Description</td><td>Text (optional)</td></tr>
+              <tr><td>Photo</td><td>Image upload (S3)</td></tr>
+              <tr><td>Registered Time</td><td>Timestamp</td></tr>
+              <tr><td>Assigned Time</td><td>Timestamp</td></tr>
+              <tr><td>Assigned To</td><td>Staff ID reference</td></tr>
+              <tr><td>Urgency Level</td><td>Critical/High/Med/Low</td></tr>
+              <tr><td>Status</td><td>Open/Assigned/Done/Closed</td></tr>
+              <tr><td>Completion Photo</td><td>Image upload (S3)</td></tr>
+              <tr><td>Closure OTP</td><td>4-digit, hashed</td></tr>
+              <tr><td>Closure Time</td><td>Timestamp</td></tr>
+              <tr><td>Guest Rating</td><td>1–5 stars + comment</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h3 style="margin-bottom:12px;">👤 Staff Profile</h3>
+            <table class="doc-table">
+              <thead><tr><th>Field</th></tr></thead>
+              <tbody>
+                <tr><td>Full Name</td></tr>
+                <tr><td>Employee ID</td></tr>
+                <tr><td>Date of Joining</td></tr>
+                <tr><td>Aadhaar Card (upload)</td></tr>
+                <tr><td>Profile Photo</td></tr>
+                <tr><td>Contact Number</td></tr>
+                <tr><td>Department(s)</td></tr>
+                <tr><td>Role (Staff / Supervisor)</td></tr>
+                <tr><td>Current Shift (Day/Night)</td></tr>
+                <tr><td>Login Credentials</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;">📦 Material Request Record</h3>
+            <table class="doc-table">
+              <thead><tr><th>Field</th></tr></thead>
+              <tbody>
+                <tr><td>Request ID</td></tr>
+                <tr><td>Item Name & Quantity</td></tr>
+                <tr><td>Requesting Staff</td></tr>
+                <tr><td>Linked Ticket ID</td></tr>
+                <tr><td>Request Timestamp</td></tr>
+                <tr><td>Supervisor Approval Time</td></tr>
+                <tr><td>Store Status (Available / Not)</td></tr>
+                <tr><td>Permission ID</td></tr>
+                <tr><td>Dispatch Timestamp</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ INFRASTRUCTURE ══════════ -->
+    <section class="doc-section" id="infra">
+      <div class="section-header">
+        <div class="section-icon" style="background:#ebf0fb">☁️</div>
+        <div>
+          <h2>Infrastructure & Deployment</h2>
+          <p>Server setup, hosting, and third-party integrations</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:16px;">
+          <h3>☁️ Hosting Options</h3>
+          <ul class="feature-list">
+            <li><strong>Primary:</strong> AWS EC2 (backend), S3 (media storage), CloudFront (CDN)</li>
+            <li><strong>Alternative:</strong> Hostinger VPS for budget-optimized deployment</li>
+            <li><strong>Database:</strong> AWS RDS (PostgreSQL) or self-managed on VPS</li>
+            <li><strong>SSL/HTTPS:</strong> Let's Encrypt or AWS Certificate Manager</li>
+            <li><strong>Domain:</strong> Custom domain with DNS via Route 53 or Hostinger DNS</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3>🔗 Third-Party Integrations</h3>
+          <ul class="feature-list">
+            <li><strong>WhatsApp Business API (Meta):</strong> All notifications, OTP delivery</li>
+            <li><strong>Firebase FCM:</strong> Push notifications on Android & iOS apps</li>
+            <li><strong>AWS S3:</strong> Photo and document storage</li>
+            <li><strong>Redis (Upstash / Self-hosted):</strong> OTP TTL, caching</li>
+            <li><strong>Geolocation API:</strong> Browser-based radius check for guests</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3>🔐 Security Measures</h3>
+          <ul class="feature-list">
+            <li>JWT tokens with role-based claims (RBAC)</li>
+            <li>OTP expires after 10 minutes (Redis TTL)</li>
+            <li>HTTPS enforced everywhere</li>
+            <li>Aadhaar card uploads encrypted at rest (S3 KMS)</li>
+            <li>Rate limiting on complaint submission APIs</li>
+            <li>Admin 2FA support (optional)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>📱 Platform Availability</h3>
+          <ul class="feature-list">
+            <li><strong>Web:</strong> Responsive PWA for all staff roles (Admin to Store)</li>
+            <li><strong>Android:</strong> React Native app (Staff, KG, Supervisor roles)</li>
+            <li><strong>iOS:</strong> React Native app (same codebase)</li>
+            <li><strong>Guest Interface:</strong> Browser-only (no app install required)</li>
+            <li>QR scan opens guest form directly in mobile browser</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box blue" style="margin-top:8px;">
+        <div class="info-box-icon">🔔</div>
+        <div>
+          <strong>WhatsApp Notification Flow:</strong> All critical events (complaint registered, assigned, completed, overdue, material ready) trigger WhatsApp messages through the Business API to the relevant parties' registered mobile numbers — ensuring real-time awareness even without app access.
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ FINAL SUMMARY ══════════ -->
+    <section class="doc-section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e8f0eb">🎯</div>
+        <div>
+          <h2>Summary — System at a Glance</h2>
+          <p>Everything the Mazar e Qutbi Maintenance App delivers</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="border-top:3px solid var(--accent);">
+          <div style="font-size:24px;margin-bottom:8px;">📷</div>
+          <h3>Smart QR System</h3>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Unique QR per room & area. Auto-detects location. Guest scans → form pre-filled → complaint submitted instantly.</p>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--accent-2);">
+          <div style="font-size:24px;margin-bottom:8px;">🔄</div>
+          <h3>Full Complaint Lifecycle</h3>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Registration → notification → assignment → OTP closure → rating. Every step timestamped and logged.</p>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--blue);">
+          <div style="font-size:24px;margin-bottom:8px;">👥</div>
+          <h3>7-Role Access System</h3>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Admin, Khidmat Guzaar, Supervisor, Receptionist, Staff, Store Supervisor, Guest — each with tailored UI.</p>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--red);">
+          <div style="font-size:24px;margin-bottom:8px;">📦</div>
+          <h3>Material Request Flow</h3>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Staff requests → supervisor approves → store checks → permission ID issued → logged dispatch.</p>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--purple);">
+          <div style="font-size:24px;margin-bottom:8px;">📊</div>
+          <h3>Rich Analytics</h3>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Room heatmaps, resolution times, staff performance, material reports — all filterable and exportable.</p>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--teal);">
+          <div style="font-size:24px;margin-bottom:8px;">💬</div>
+          <h3>Feedback QR System</h3>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Exit Gate QR for visitor experience & volunteer Khidmat interest. Room QR also splits into Feedback or Service Request on first scan.</p>
+        </div>
+
+        <div class="card" style="border-top:3px solid var(--red);">
+          <div style="font-size:24px;margin-bottom:8px;">🗑️</div>
+          <h3>Ticket Cancellation & Trash</h3>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Supervisors can cancel invalid tickets with a mandatory reason. All deleted tickets preserved in Admin's Trash with full audit trail and restore option.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.content -->
+
+  <!-- Footer -->
+  <footer class="doc-footer">
+    <p style="margin-bottom:6px;"><strong style="color:var(--text);">Mazar e Qutbi Maintenance Web App</strong> — System Documentation v1.0</p>
+    <p>This document is for internal planning and development purposes. All mockups are illustrative only and do not represent the final UI.</p>
+    <p style="margin-top:8px;color:#999;font-size:12px;">Platform: Web · Android · iOS &nbsp;|&nbsp; Server: AWS / Hostinger &nbsp;|&nbsp; Notifications: WhatsApp API</p>
+  </footer>
+
+</main>
+
+<script>
+  // Active nav link highlighting on scroll
+  const sections = document.querySelectorAll('.doc-section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.getAttribute('id');
+        const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '-60px 0px -60% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+
+  // Close sidebar on mobile nav link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
